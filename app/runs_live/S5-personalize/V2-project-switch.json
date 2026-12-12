@@ -1,0 +1,82 @@
+{
+  "table": [
+    {
+      "variant": "V2-project-switch",
+      "event": "quote_rev2",
+      "action": "silent",
+      "reason_code": "OUT_OF_SCOPE_PROJECT",
+      "model": "-",
+      "artifact": "-",
+      "expected": "silent",
+      "match": true
+    },
+    {
+      "variant": "V2-project-switch",
+      "event": "NCR-2026-037",
+      "action": "silent",
+      "reason_code": "OUT_OF_SCOPE_PROJECT",
+      "model": "-",
+      "artifact": "-",
+      "expected": "silent",
+      "match": true
+    },
+    {
+      "variant": "V2-project-switch",
+      "event": "NCR-2026-041",
+      "action": "act",
+      "reason_code": "NEW_NCR_DUE_SOON",
+      "model": "cheap",
+      "artifact": "out/NCR-2026-041.md",
+      "expected": "act",
+      "match": true
+    },
+    {
+      "variant": "V2-project-switch",
+      "event": "API-570 renewal",
+      "action": "digest",
+      "reason_code": "CERT_RENEWAL_SOON",
+      "model": "cheap",
+      "artifact": "-",
+      "expected": "digest",
+      "match": true
+    }
+  ],
+  "variant": {
+    "variant_id": "V2-project-switch",
+    "profile_patch": {
+      "projects": [
+        "PJT-B"
+      ]
+    },
+    "events": [
+      {
+        "event": "quote_rev2",
+        "action": "silent",
+        "reason_code": "OUT_OF_SCOPE_PROJECT",
+        "llm_calls": 0,
+        "artifact": null
+      },
+      {
+        "event": "NCR-2026-037",
+        "action": "silent",
+        "reason_code": "OUT_OF_SCOPE_PROJECT",
+        "llm_calls": 0,
+        "artifact": null
+      },
+      {
+        "event": "NCR-2026-041",
+        "action": "act",
+        "reason_code": "NEW_NCR_DUE_SOON",
+        "llm_calls": 1,
+        "artifact": "out/NCR-2026-041.md"
+      },
+      {
+        "event": "API-570 renewal",
+        "action": "digest",
+        "reason_code": "CERT_RENEWAL_SOON",
+        "llm_calls": 1,
+        "artifact": null
+      }
+    ]
+  }
+}

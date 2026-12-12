@@ -1,0 +1,240 @@
+{
+  "scenario_id": "S3-hold",
+  "title": "보류 — 원본과 대장이 어긋나면 단정하지 않고 '확인 불가'로 멈춘다",
+  "purpose": "판단 정확성과 통제·추적을 보여주는 장면. 꾸미지 않기(모르는 것을 안다고 하지 않기)의 시연.",
+  "clock": "2026-12-09T21:30:00+09:00",
+  "mode": "live",
+  "events": [
+    {
+      "event_id": "S3-hold",
+      "clock": "2026-12-09T21:30:00+09:00",
+      "input": {
+        "type": "credential_expiry_scan",
+        "source": "samples/wps_registry.json",
+        "object_id": "WPS-2026-07"
+      },
+      "change": {
+        "event_key": "wps:WPS-2026-07:2027-01-08",
+        "kind": "threshold_crossed",
+        "origin": "scan",
+        "object_id": "WPS-2026-07",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "wps_no": "WPS-2026-07",
+          "registry_expires": "2027-01-08",
+          "truth_expires": "2027-01-05",
+          "days_until_expiry": 30
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "대장 expires=2027-01-08 / 원본 2027-01-05 → 불일치",
+        "conflict": true,
+        "reads": [
+          "samples/wps_registry.json",
+          "samples/wps/WPS-2026-07_signed_excerpt.txt"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_THRESHOLD_CROSSED",
+          "detail": "kind=threshold_crossed fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 53
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "대장 expires=2027-01-08 / 원본 2027-01-05 → 불일치",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 3
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 9
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 3건, 일정 1건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 11
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "SOURCE_CONFLICT",
+          "detail": "action=hold model=strong tools=2",
+          "llm_calls": 1,
+          "model": "ChatGoogleGenerativeAI",
+          "elapsed_ms": 4959
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=3 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 4
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "immediate",
+          "reason_code": "SOURCE_CONFLICT",
+          "detail": "즉시 전달",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 111
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "strong",
+        "intended_model": "google_genai:gemini-3.5-flash-lite",
+        "executed": "ChatGoogleGenerativeAI",
+        "fixture": {
+          "key": null,
+          "source": null,
+          "frozen_at": null
+        },
+        "router_signals": {
+          "has_attachment": false,
+          "has_link": false,
+          "asks_for_review": false,
+          "money_amount_present": false,
+          "document_review": true,
+          "ambiguous_decision": false,
+          "matched": [
+            "document_review"
+          ]
+        },
+        "model_turns": 0,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/wps_registry.json#WPS-2026-07"
+            }
+          },
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/wps/WPS-2026-07_signed_excerpt.txt"
+            }
+          }
+        ],
+        "prompt_chars": 4190,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "hold",
+        "reason_code": "SOURCE_CONFLICT",
+        "reason_ko": "WPS 대장의 유효기간과 원본 문서(WPS-2026-07_signed.pdf)의 유효기간이 서로 달라 확인이 필요합니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "\"expires\": \"2027-01-08\"",
+            "quote": "\"expires\": \"2027-01-08\""
+          },
+          {
+            "source": "samples/wps/WPS-2026-07_signed_excerpt.txt",
+            "locator": "유효기간: 2027-01-05까지",
+            "quote": "유효기간: 2027-01-05까지"
+          }
+        ],
+        "output": {
+          "type": "verification_request",
+          "path": "out/verification_WPS-2026-07.md"
+        },
+        "not_claimed": [
+          "WPS-2026-07의 정확한 최종 만료일"
+        ],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": {
+        "ok": true,
+        "checked": 3,
+        "failures": [],
+        "warnings": [
+          "불일치 사안인데 not_claimed에 '만료일 확정'이 없음"
+        ],
+        "evidence": [
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "\"expires\": \"2027-01-08\"",
+            "quote": "\"expires\": \"2027-01-08\""
+          },
+          {
+            "source": "samples/wps/WPS-2026-07_signed_excerpt.txt",
+            "locator": "유효기간: 2027-01-05까지",
+            "quote": "유효기간: 2027-01-05까지"
+          }
+        ]
+      },
+      "delivery": {
+        "when": "immediate",
+        "channel": "in_app_report",
+        "due_at": null,
+        "quiet_hours": false,
+        "override": null,
+        "note": "즉시 전달"
+      },
+      "alert": {
+        "alert_id": "alert-0008",
+        "fingerprint": "WPS-2026-07|source_conflict|2027-01-05",
+        "fact_type": "source_conflict",
+        "fact_value": "2027-01-05",
+        "channel": "in_app_report",
+        "when": "immediate"
+      },
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [
+        {
+          "type": "verification_request",
+          "path": "out/verification_WPS-2026-07.md",
+          "chars": 652
+        }
+      ],
+      "history": [
+        "gate=collect result=pass reason=KIND_THRESHOLD_CROSSED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=SOURCE_CONFLICT model=ChatGoogleGenerativeAI llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=immediate reason=SOURCE_CONFLICT llm_calls=0"
+      ],
+      "quiet": false,
+      "llm_calls": 1,
+      "speaks": true
+    }
+  ],
+  "summary": {
+    "events": 1,
+    "actions": {
+      "hold": 1
+    },
+    "llm_calls": 1,
+    "artifacts": 1,
+    "gates_total": 7
+  }
+}

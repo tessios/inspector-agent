@@ -1,0 +1,29 @@
+{
+  "_note": "합성 데이터. WPS/PQR 대장(레지스트리) 스냅샷. 'source_of_truth'가 가리키는 원본 문서와 값이 어긋날 수 있으며, 그 불일치가 보류(hold) 시나리오의 재료다.",
+  "registry_updated_at": "2026-12-01T09:00:00+09:00",
+  "registry_owner": "PJT-A 문서관리",
+  "wps_pqr": [
+    {
+      "wps_no": "WPS-2026-07",
+      "pqr_no": "PQR-2026-07",
+      "process": "SMAW",
+      "material": "SA-516 Gr.70",
+      "thickness_range_mm": "12-25",
+      "qualified_date": "2026-01-09",
+      "expires": "2027-01-08",
+      "applicable_equipment": ["V-1201"],
+      "source_of_truth": "wps/WPS-2026-07_signed.pdf#p2"
+    },
+    {
+      "wps_no": "WPS-2026-11",
+      "pqr_no": "PQR-2026-11",
+      "process": "GTAW",
+      "material": "SA-312 TP316L",
+      "thickness_range_mm": "3-12",
+      "qualified_date": "2026-03-18",
+      "expires": "2027-03-17",
+      "applicable_equipment": ["P-1205"],
+      "source_of_truth": "wps/WPS-2026-11_signed.pdf#p2"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "key": "e1718aecb649",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "ics:pjt-a-hyd-1301-20261218@inspector.sample:location_change",
+  "object_id": "pjt-a-hyd-1301-20261218@inspector.sample",
+  "clock": "2026-12-03T09:00:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:22:56+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inspection_schedule.ics#pjt-a-hyd-1301-20261218@inspector.sample"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "digest",
+        "reason_code": "LOCATION_CHANGED",
+        "reason_ko": "[수압시험] T-1301 저장탱크 장소가 'PJT-A 탱크파크' → 'PJT-A 제2야드'로 바뀌었습니다(D-15). 묶음 보고에 넣습니다.",
+        "importance": "digest",
+        "evidence": [
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-hyd-1301-20261218@inspector.sample",
+            "locator": "SUMMARY",
+            "quote": "[수압시험] T-1301 저장탱크"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-hyd-1301-20261218@inspector.sample",
+            "locator": "DTSTART",
+            "quote": "20261218T100000"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-039",
+            "locator": "due_date",
+            "quote": "2026-12-20"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-hyd-1301-20261218@inspector.sample",
+            "locator": "LOCATION",
+            "quote": "PJT-A 탱크파크"
+          }
+        ],
+        "output": null,
+        "side_observations": [
+          "같은 설비 NCR-2026-039 재검사가 이 일정에 걸려 있음(기한 2026-12-20)"
+        ],
+        "not_claimed": []
+      }
+    }
+  ]
+}

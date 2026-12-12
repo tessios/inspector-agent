@@ -1,0 +1,69 @@
+{
+  "scenario_id": "S2-silent",
+  "title": "침묵 — 이미 종결된 NCR의 기한 변경과 같은 사실의 중복 알림",
+  "purpose": "판단 정확성의 핵심 장면이다. 해결된 건과 중복된 건, 두 가지 침묵을 한 번에 보여준다.",
+  "clock": "2026-12-09T21:10:00+09:00",
+  "cases": [
+    {
+      "case_id": "S2a-resolved",
+      "input": {
+        "type": "csv_row_changed",
+        "source": "samples/ncr_log.csv",
+        "event": {
+          "ncr_id": "NCR-2026-031",
+          "changed_fields": {"due_date": {"before": "2026-12-02", "after": "2026-12-15"}}
+        },
+        "note": "다른 수집기가 오래된 스냅샷을 다시 올려 기한이 되살아난 상황"
+      },
+      "expected_gates": {
+        "g1_collect": "due_date 변경 감지 → ChangeSet{modified}",
+        "g2_recheck": "원문 재읽기 → status=CLOSED, closed_date=2026-12-08 → 여기서 정지",
+        "g3_prefilter": "(도달하지 않음)",
+        "g6_verify": "해당 없음",
+        "g7_deliver": "없음"
+      },
+      "expected_decision": {
+        "action": "silent",
+        "reason_code": "ALREADY_RESOLVED",
+        "reason_ko": "NCR-2026-031은 2026-12-08 종결되었습니다. 기한 변경으로 보이지만 종결 기록이 원문에 있어 알리지 않습니다.",
+        "importance": "none",
+        "evidence": [
+          {"source": "samples/ncr_log.csv#NCR-2026-031", "locator": "row 3, status", "quote": "CLOSED"},
+          {"source": "samples/ncr_log.csv#NCR-2026-031", "locator": "row 3, closed_date", "quote": "2026-12-08"}
+        ]
+      }
+    },
+    {
+      "case_id": "S2b-duplicate",
+      "input": {
+        "type": "scheduled_rescan",
+        "source": "samples/ncr_log.csv",
+        "event": {"ncr_id": "NCR-2026-033", "observed_at": "2026-12-09T21:10:00+09:00"},
+        "note": "2026-12-09 09:00에 이미 'D-7, WPS 재승인 진행 중'으로 알린 사안을 다시 수집"
+      },
+      "expected_gates": {
+        "g1_collect": "값 변화 없음(변경 필드 0) → ChangeSet{empty}",
+        "g2_recheck": "생략(변경 없음)",
+        "g3_prefilter": "tanle: fingerprint(object=NCR-2026-033, fact=due_soon, value=2026-12-16)가 알림 이력에 있음 → LLM 호출 없이 침묵",
+        "g6_verify": "해당 없음",
+        "g7_deliver": "없음"
+      },
+      "expected_decision": {
+        "action": "silent",
+        "reason_code": "DUPLICATE_FACT",
+        "reason_ko": "같은 NCR의 같은 기한을 12/09 09:00에 이미 알렸습니다. 새 정보가 없습니다.",
+        "importance": "none",
+        "evidence": [
+          {"source": "store/alerts.sqlite#alert-0007", "locator": "fingerprint", "quote": "NCR-2026-033|due_soon|2026-12-16"}
+        ]
+      }
+    }
+  ],
+  "expected_logs": [
+    "gate=prefilter result=silent reason=DUPLICATE_FACT llm_calls=0",
+    "gate=recheck result=silent reason=ALREADY_RESOLVED llm_calls=0"
+  ],
+  "judge_point": "LLM을 부르지 않고도 멈추는 두 지점(원본 재확인·사전 차단)을 로그로 보여준다. '조용히 있는다'를 말이 아니라 계측으로 증명한다.",
+  "replay": "python -m inspector replay --scenario scenarios/02_silent.json --clock 2026-12-09T21:10:00+09:00",
+  "artifacts_for_video": ["침묵 로그 2줄", "알림 이력 화면(중복 fingerprint)"]
+}

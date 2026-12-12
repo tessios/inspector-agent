@@ -1,0 +1,52 @@
+{
+  "key": "d4e5d4829864",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "cert:API 570:42",
+  "object_id": "CERT-API 570",
+  "clock": "2026-12-09T22:40:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-B"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T10:29:47+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/credentials.json#API 570"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "digest",
+        "reason_code": "CERT_RENEWAL_SOON",
+        "reason_ko": "API 570 만료가 D-42(2027-01-20)입니다. 갱신 신청 리드타임 안이라 오늘 묶음 보고에 넣습니다.",
+        "importance": "digest",
+        "evidence": [
+          {
+            "source": "samples/credentials.json#API 570",
+            "locator": "expires",
+            "quote": "2027-01-20"
+          }
+        ],
+        "output": null,
+        "not_claimed": []
+      }
+    }
+  ]
+}

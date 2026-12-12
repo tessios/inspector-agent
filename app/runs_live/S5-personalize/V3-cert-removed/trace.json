@@ -1,0 +1,752 @@
+{
+  "scenario_id": "S5-personalize",
+  "variant": "V3-cert-removed",
+  "profile_patch": {
+    "certifications_held": [
+      "API 510",
+      "ASNT-VT-II"
+    ]
+  },
+  "clock": "2026-12-09T22:40:00+09:00",
+  "mode": "live",
+  "events": [
+    {
+      "event_id": "quote_rev2",
+      "clock": "2026-12-09T22:40:00+09:00",
+      "input": {
+        "type": "mail_received",
+        "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+        "object_id": "Q-2026-118"
+      },
+      "change": {
+        "event_key": "mail:Q-2026-118:9300000",
+        "kind": "modified",
+        "origin": "mail",
+        "object_id": "Q-2026-118",
+        "material": true,
+        "fields": {
+          "amount_krw": {
+            "before": 4800000,
+            "after": 9300000
+          }
+        },
+        "facts": {
+          "project_code": "PJT-A",
+          "amount_krw": 9300000,
+          "previous_amount": 4800000,
+          "instruction_like": []
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "본문 대조 총액 9,300,000원 일치 / Rev.1 폐기 명시 확인",
+        "conflict": false,
+        "reads": [
+          "samples/inbox/2026-12-09_quote_rev2.eml"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_MODIFIED",
+          "detail": "kind=modified fields=['amount_krw'] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 62
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "본문 대조 총액 9,300,000원 일치 / Rev.1 폐기 명시 확인",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 6
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 20
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 0건, 일정 0건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 7
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "QUOTE_OVER_LIMIT",
+          "detail": "action=ask_approval model=strong tools=3",
+          "llm_calls": 1,
+          "model": "ChatGoogleGenerativeAI",
+          "elapsed_ms": 7024
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=2 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 6
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "immediate",
+          "reason_code": "QUOTE_OVER_LIMIT",
+          "detail": "결재가 걸린 사안 — 조용한 시간에도 전달(프로필 예외)",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 118
+        },
+        {
+          "gate": "g_approval",
+          "result": "defer",
+          "reason_code": null,
+          "detail": "approval_id=APR-0001 draft=./app/runs_live/S5-personalize/V3-cert-removed/out/Q-2026-118_approval_request_draft.md",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "strong",
+        "intended_model": "google_genai:gemini-3.5-flash-lite",
+        "executed": "ChatGoogleGenerativeAI",
+        "fixture": {
+          "key": null,
+          "source": null,
+          "frozen_at": null
+        },
+        "router_signals": {
+          "has_attachment": true,
+          "has_link": false,
+          "asks_for_review": true,
+          "money_amount_present": true,
+          "document_review": false,
+          "ambiguous_decision": false,
+          "matched": [
+            "has_attachment",
+            "asks_for_review",
+            "money_amount_present"
+          ]
+        },
+        "model_turns": 0,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/inbox/2026-12-09_quote_rev2.eml#Q-2026-118"
+            }
+          },
+          {
+            "name": "get_user_profile",
+            "args": {}
+          },
+          {
+            "name": "write_draft",
+            "args": {
+              "kind": "approval_request_draft",
+              "object_id": "Q-2026-118",
+              "content_markdown": "# 결재요청서: Q-2026-118 견적 수정본(Rev.2) 승인 건\n\n## 개요\n- **견적번호**: Q-2026-118 (Rev.2)\n- **프로젝트**: PJT-A\n- **업체**: V-01 (Vendor V-01 영업)\n- **대상 설비**: V-1201 (보수용접·RT 재검사)\n\n## 금액 비교\n- **기존 (Rev.1)**: 4,800,000원 (부가세 포함)\n- **변경 (Rev.2)**: 9,300,000원 (부가세 포함)\n- **증액**: +4,500,000원 (주요 증액: 야간 작업 2,400,000원 / RT 재검사 2회 1,900,000원)\n\n## 결재 한도 검토\n- **품질검사(QC) 엔지니어 결재 한도**: 5,000,000원 (KRW)\n- **신청 금액**: 9,300,000원 (KRW)\n- **판단**: 한도(5,000,000원)를 **4,300,000원 초과**하므로 품질팀장 결재 필요.\n"
+            }
+          }
+        ],
+        "prompt_chars": 5265,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "ask_approval",
+        "reason_code": "QUOTE_OVER_LIMIT",
+        "reason_ko": "견적 금액이 9,300,000원으로 품질검사 엔지니어 결재 한도인 5,000,000원을 초과하여 품질팀장 결재가 필요합니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml#Q-2026-118",
+            "locator": "총액: 9,300,000원 (부가세 포함)",
+            "quote": "총액: 9,300,000원 (부가세 포함)"
+          }
+        ],
+        "output": {
+          "type": "approval_request_draft",
+          "path": "out/Q-2026-118_approval_request_draft.md"
+        },
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": {
+        "ok": true,
+        "checked": 2,
+        "failures": [],
+        "warnings": [
+          "금액 재계산 통과: 4,800,000 + 4,500,000 = 9,300,000"
+        ],
+        "evidence": [
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml#Q-2026-118",
+            "locator": "총액: 9,300,000원 (부가세 포함)",
+            "quote": "총액: 9,300,000원 (부가세 포함)"
+          }
+        ]
+      },
+      "delivery": {
+        "when": "immediate",
+        "channel": "in_app_report",
+        "due_at": null,
+        "quiet_hours": true,
+        "override": "결재가 걸린 사안 — 조용한 시간에도 전달(프로필 예외)",
+        "note": "결재가 걸린 사안 — 조용한 시간에도 전달(프로필 예외)"
+      },
+      "alert": {
+        "alert_id": "alert-0008",
+        "fingerprint": "Q-2026-118|quote_over_limit|9300000",
+        "fact_type": "quote_over_limit",
+        "fact_value": "9300000",
+        "channel": "in_app_report",
+        "when": "immediate"
+      },
+      "approval": {
+        "approval_id": "APR-0001",
+        "object_id": "Q-2026-118",
+        "action": "defer",
+        "reason_ko": "러너 기본 응답 — 승인 대기 상태로 남김",
+        "draft_path": "./app/runs_live/S5-personalize/V3-cert-removed/out/Q-2026-118_approval_request_draft.md",
+        "fingerprint": null,
+        "decided_at": "2026-12-09T22:40:00+09:00"
+      },
+      "interrupts": [
+        {
+          "type": "approval",
+          "object_id": "Q-2026-118",
+          "draft": "./app/runs_live/S5-personalize/V3-cert-removed/out/Q-2026-118_approval_request_draft.md",
+          "summary": "견적 금액이 9,300,000원으로 품질검사 엔지니어 결재 한도인 5,000,000원을 초과하여 품질팀장 결재가 필요합니다.",
+          "reason_code": "QUOTE_OVER_LIMIT",
+          "amount_krw": 9300000,
+          "limit_krw": 5000000,
+          "options": [
+            "approve",
+            "reject",
+            "defer"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "approval_request_draft",
+          "path": "out/Q-2026-118_approval_request_draft.md",
+          "chars": 670
+        }
+      ],
+      "history": [
+        "gate=collect result=pass reason=KIND_MODIFIED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=QUOTE_OVER_LIMIT model=ChatGoogleGenerativeAI llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=immediate reason=QUOTE_OVER_LIMIT llm_calls=0",
+        "gate=approval result=defer llm_calls=0"
+      ],
+      "quiet": false,
+      "llm_calls": 1,
+      "speaks": true
+    },
+    {
+      "event_id": "NCR-2026-037",
+      "clock": "2026-12-09T22:40:00+09:00",
+      "input": {
+        "type": "csv_row_added",
+        "source": "samples/ncr_log.csv",
+        "object_id": "NCR-2026-037"
+      },
+      "change": {
+        "event_key": "added:NCR-2026-037",
+        "kind": "added",
+        "origin": "added",
+        "object_id": "NCR-2026-037",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "ncr_id": "NCR-2026-037",
+          "severity": "A",
+          "due_date": "2026-12-11",
+          "days_until_due": 2,
+          "equipment_tag": "V-1201",
+          "project_code": "PJT-A"
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "status=OPEN due_date=2026-12-11 그대로",
+        "conflict": false,
+        "reads": [
+          "samples/ncr_log.csv#NCR-2026-037 (row 7)"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_ADDED",
+          "detail": "kind=added fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 52
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "status=OPEN due_date=2026-12-11 그대로",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 2
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 2건, 일정 1건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 19
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "NEW_NCR_DUE_SOON",
+          "detail": "action=act model=cheap tools=1",
+          "llm_calls": 1,
+          "model": "ChatGoogleGenerativeAI",
+          "elapsed_ms": 2124
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=1 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 3
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "immediate",
+          "reason_code": "NEW_NCR_DUE_SOON",
+          "detail": "3일 내 마감 — 미루지 않음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 117
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "cheap",
+        "intended_model": "google_genai:gemini-3.1-flash-lite",
+        "executed": "ChatGoogleGenerativeAI",
+        "fixture": {
+          "key": null,
+          "source": null,
+          "frozen_at": null
+        },
+        "router_signals": {
+          "has_attachment": false,
+          "has_link": false,
+          "asks_for_review": false,
+          "money_amount_present": false,
+          "document_review": false,
+          "ambiguous_decision": false,
+          "matched": []
+        },
+        "model_turns": 0,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/ncr_log.csv#NCR-2026-037"
+            }
+          }
+        ],
+        "prompt_chars": 6609,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "act",
+        "reason_code": "NEW_NCR_DUE_SOON",
+        "reason_ko": "A등급 NCR(NCR-2026-037)이 신규 등록되었으며 기한이 2일 남았습니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "row 7",
+            "quote": "ncr_id=NCR-2026-037 | project_code=PJT-A | equipment_tag=V-1201 | severity=A | raised_date=2026-12-09 | due_date=2026-12-11 | status=OPEN | closed_date= | disposition=보수용접 후 RT 재검사 필요 | owner=lee.sh | spec_ref=ASME VIII Div.1 UW-51 | description=원주방향 심 지시결함(indication) 검출 | doc_ref=ncr/2026/NCR-2026-037.pdf"
+          }
+        ],
+        "output": {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-037_action_plan.md"
+        },
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": {
+        "ok": true,
+        "checked": 1,
+        "failures": [],
+        "warnings": [],
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "row 7",
+            "quote": "ncr_id=NCR-2026-037 | project_code=PJT-A | equipment_tag=V-1201 | severity=A | raised_date=2026-12-09 | due_date=2026-12-11 | status=OPEN | closed_date= | disposition=보수용접 후 RT 재검사 필요 | owner=lee.sh | spec_ref=ASME VIII Div.1 UW-51 | description=원주방향 심 지시결함(indication) 검출 | doc_ref=ncr/2026/NCR-2026-037.pdf"
+          }
+        ]
+      },
+      "delivery": {
+        "when": "immediate",
+        "channel": "in_app_report",
+        "due_at": null,
+        "quiet_hours": true,
+        "override": "3일 내 마감 — 미루지 않음",
+        "note": "3일 내 마감 — 미루지 않음"
+      },
+      "alert": {
+        "alert_id": "alert-0009",
+        "fingerprint": "NCR-2026-037|due_soon|2026-12-11",
+        "fact_type": "due_soon",
+        "fact_value": "2026-12-11",
+        "channel": "in_app_report",
+        "when": "immediate"
+      },
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [
+        {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-037_action_plan.md",
+          "chars": 1181
+        }
+      ],
+      "history": [
+        "gate=collect result=pass reason=KIND_ADDED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=NEW_NCR_DUE_SOON model=ChatGoogleGenerativeAI llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=immediate reason=NEW_NCR_DUE_SOON llm_calls=0"
+      ],
+      "quiet": false,
+      "llm_calls": 1,
+      "speaks": true
+    },
+    {
+      "event_id": "NCR-2026-041",
+      "clock": "2026-12-09T22:40:00+09:00",
+      "input": {
+        "type": "csv_row_added",
+        "source": "samples/ncr_log.csv",
+        "object_id": "NCR-2026-041"
+      },
+      "change": {
+        "event_key": "added:NCR-2026-041",
+        "kind": "added",
+        "origin": "added",
+        "object_id": "NCR-2026-041",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "ncr_id": "NCR-2026-041",
+          "severity": "A",
+          "due_date": "2026-12-10",
+          "days_until_due": 1,
+          "equipment_tag": "V-2210",
+          "project_code": "PJT-B"
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "status=OPEN due_date=2026-12-10 그대로",
+        "conflict": false,
+        "reads": [
+          "samples/ncr_log.csv#NCR-2026-041 (row 11)"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_ADDED",
+          "detail": "kind=added fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 54
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "status=OPEN due_date=2026-12-10 그대로",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 3
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "silent",
+          "reason_code": "OUT_OF_SCOPE_PROJECT",
+          "detail": "PJT-B는 담당 프로젝트(PJT-A) 밖 — 기록만",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "llm": {},
+      "decision": {
+        "action": "silent",
+        "reason_code": "OUT_OF_SCOPE_PROJECT",
+        "reason_ko": "PJT-B 프로젝트는 담당이 아니어서 기록만 남깁니다.",
+        "importance": "none",
+        "evidence": [],
+        "output": null,
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": null,
+      "delivery": null,
+      "alert": null,
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [],
+      "history": [
+        "gate=collect result=pass reason=KIND_ADDED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=silent reason=OUT_OF_SCOPE_PROJECT llm_calls=0"
+      ],
+      "quiet": true,
+      "llm_calls": 0,
+      "speaks": false
+    },
+    {
+      "event_id": "API-570 renewal",
+      "clock": "2026-12-09T22:40:00+09:00",
+      "input": {
+        "type": "cert_expiry_scan",
+        "source": "samples/credentials.json",
+        "object_id": "CERT-API 570"
+      },
+      "change": {
+        "event_key": "cert:API 570:42",
+        "kind": "threshold_crossed",
+        "origin": "scan",
+        "object_id": "CERT-API 570",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "cert_code": "API 570",
+          "days_until_expiry": 42
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "자격 대장 원문 재확인",
+        "conflict": false,
+        "reads": [
+          "samples/credentials.json"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_THRESHOLD_CROSSED",
+          "detail": "kind=threshold_crossed fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 3
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "자격 대장 원문 재확인",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 0건, 일정 0건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 12
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "NOT_QUALIFIED",
+          "detail": "action=silent model=cheap tools=1",
+          "llm_calls": 1,
+          "model": "ChatGoogleGenerativeAI",
+          "elapsed_ms": 1692
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=1 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 2
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "none",
+          "reason_code": "NOT_QUALIFIED",
+          "detail": "말하지 않음(기록만)",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "cheap",
+        "intended_model": "google_genai:gemini-3.1-flash-lite",
+        "executed": "ChatGoogleGenerativeAI",
+        "fixture": {
+          "key": null,
+          "source": null,
+          "frozen_at": null
+        },
+        "router_signals": {
+          "has_attachment": false,
+          "has_link": false,
+          "asks_for_review": false,
+          "money_amount_present": false,
+          "document_review": false,
+          "ambiguous_decision": false,
+          "matched": []
+        },
+        "model_turns": 0,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/credentials.json#CERT-API 570"
+            }
+          }
+        ],
+        "prompt_chars": 4391,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "silent",
+        "reason_code": "NOT_QUALIFIED",
+        "reason_ko": "보유 자격 목록에 없는 자격증의 만료 임박 알림은 제외합니다.",
+        "importance": "none",
+        "evidence": [
+          {
+            "source": "samples/credentials.json#CERT-API 570",
+            "locator": "API 570",
+            "quote": "\"code\": \"API 570\",\n  \"name\": \"Piping Inspector\",\n  \"cert_no\": \"SYN-570-00874\",\n  \"issued\": \"2022-03-04\",\n  \"expires\": \"2027-01-20\""
+          }
+        ],
+        "output": null,
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": {
+        "ok": true,
+        "checked": 1,
+        "failures": [],
+        "warnings": [],
+        "evidence": [
+          {
+            "source": "samples/credentials.json#CERT-API 570",
+            "locator": "API 570",
+            "quote": "\"code\": \"API 570\",\n  \"name\": \"Piping Inspector\",\n  \"cert_no\": \"SYN-570-00874\",\n  \"issued\": \"2022-03-04\",\n  \"expires\": \"2027-01-20\""
+          }
+        ]
+      },
+      "delivery": {
+        "when": "none",
+        "channel": "in_app_report",
+        "due_at": null,
+        "quiet_hours": false,
+        "override": null,
+        "note": "말하지 않음(기록만)"
+      },
+      "alert": null,
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [],
+      "history": [
+        "gate=collect result=pass reason=KIND_THRESHOLD_CROSSED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=NOT_QUALIFIED model=ChatGoogleGenerativeAI llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=none reason=NOT_QUALIFIED llm_calls=0"
+      ],
+      "quiet": true,
+      "llm_calls": 1,
+      "speaks": false
+    }
+  ],
+  "summary": {
+    "events": 4,
+    "actions": {
+      "ask_approval": 1,
+      "act": 1,
+      "silent": 2
+    },
+    "llm_calls": 3,
+    "artifacts": 2,
+    "gates_total": 25
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "key": "f672ce876115",
+  "model_label": "offline:reference-judge/strong",
+  "event_key": "notice:API 571",
+  "object_id": "NOTICE-API 571",
+  "clock": "2026-12-15T08:40:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:45:51+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "fixtures/holdout/2026-12-15_cert_notice_api571.eml"
+          }
+        },
+        {
+          "name": "get_user_profile",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "silent",
+        "reason_code": "NOT_QUALIFIED",
+        "reason_ko": "API 571 갱신 공고입니다. 보유 자격이 아니어서 추천하지 않습니다.",
+        "importance": "none",
+        "evidence": [
+          {
+            "source": "fixtures/holdout/2026-12-15_cert_notice_api571.eml",
+            "locator": "본문",
+            "quote": "- API 571 (Refractory Personnel): 2027-01-05 ~ 2027-02-28 접수"
+          }
+        ],
+        "output": null,
+        "not_claimed": []
+      }
+    }
+  ]
+}

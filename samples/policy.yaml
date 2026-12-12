@@ -1,0 +1,76 @@
+# 「인스펙터」 판단 규칙(합성) — 관문 3(사전 차단)과 관문 7(배치)이 LLM 호출 없이 쓰는 서버 규칙.
+# 이 파일은 '지시'가 아니라 데이터로 읽는다. 사람이 쓴 규칙만 판단 근거가 된다.
+
+version: 1
+prefilter:
+  # 관문 3: 아래에 걸리면 LLM을 부르지 않고 침묵으로 기록한다.
+  silent_senders:
+    - "noreply@"
+    - "no-reply@"
+    - "newsletter@"
+    - "notification@"
+  silent_subject_patterns:
+    - "^(뉴스레터|구독|웨비나|광고)"
+    - "자동\\s*영수증"
+    - "발신전용"
+  silent_categories: ["newsletter", "receipt", "greeting"]
+  # 이미 알린 사안: 같은 fingerprint(대상 ID + 사실 종류 + 값)면 재알림 금지
+  duplicate_fingerprint_fields: ["object_id", "fact_type", "fact_value"]
+  # 해결·종결된 대상은 상태 변화 알림에서 제외
+  skip_if_resolved: true
+
+severity:
+  # 즉시 알림 판정(관문 7). 3일 안 마감은 묶음 브리핑으로 미루지 않는다.
+  immediate:
+    - rule: "ncr.severity == 'A' and days_until_due <= 3"
+    - rule: "days_until_due <= 3"
+    - rule: "quote.amount_krw > profile.approval.limit_krw"
+    - rule: "credential.expires_within_days <= 30"
+    - rule: "status_flip in ['cancelled', 'postponed', 'rejected']"
+    # 2026-12-12 사용자 결정 — 중요 변동(기한 단축·검사 장소 변경)은 14일 이내면 즉시.
+    #   3일 기준만 쓰면 D-9의 기한 단축·장소 변경이 묶음으로 내려가 현장 준비가 늦는다.
+    - rule: "ncr.due_pull_in and days_until_due <= profile.alert_policy.important_change_within_days"
+    - rule: "schedule.location_change and days_until_event <= profile.alert_policy.important_change_within_days"
+  digest_only:
+    - rule: "severity in ['B','C'] and days_until_due > 3"
+    - rule: "schedule.changed and days_until_event > 3"
+    - rule: "ncr.due_pull_in and days_until_due > profile.alert_policy.important_change_within_days"
+    - rule: "schedule.location_change and days_until_event > profile.alert_policy.important_change_within_days"
+
+approval:
+  # 외부로 나가는 행동은 승인 후에만. v1은 초안 생성까지만 하고 발송 도구는 만들지 않는다.
+  outbound_actions: []
+  approval_required_actions: ["submit_approval_request", "send_email"]
+  on_reject: "record_and_suppress_until_material_change"
+
+cost_limits:
+  max_llm_calls_per_event: 2
+  max_input_chars_per_call: 24000
+  # 2026-12-11 실측(무료 등급): gemini-2.5-*는 신규 키에 404(제공 종료).
+  #   Flash 계열(3.x)은 무료 등급 RPD 20 — 경로 재현 한 번에 소진된다.
+  #   Flash-Lite 계열은 RPD 500 · RPM 15 — 반복 평가셋을 돌릴 수 있는 티어.
+  #   그래서 cheap=Flash-Lite(3.1), strong=상위 Flash-Lite(3.5)로 두고, 라우터의 '첨부·금액·문서 검토
+  #   → strong' 신호는 그대로 살렸다. Flash(20 RPD)는 한도가 풀린 뒤로 돌리는 선택지로 남긴다.
+  cheap_model: "google_genai:gemini-3.1-flash-lite"
+  strong_model: "google_genai:gemini-3.5-flash-lite"
+  # 모델 키별 호출 파라미터. 3.1-flash-lite는 thinking_budget=0을 받고, 3.5-flash-lite는 거부하므로 비워 둔다.
+  model_params:
+    cheap:
+      thinking_budget: 0
+      temperature: 0
+    strong:
+      temperature: 0
+  escalate_if:
+    - "has_attachment"
+    - "has_link"
+    - "asks_for_review"
+    - "money_amount_present"
+    - "ambiguous_decision"
+
+verification:
+  # 관문 6: LLM이 낸 근거 인용은 원문에 그대로 있어야 한다.
+  require_verbatim_quote: true
+  min_quote_chars: 8
+  recompute_amounts: true
+  schema: "decision.v1"
+  on_failure: "hold_with_reason_unverifiable"

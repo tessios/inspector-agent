@@ -1,0 +1,74 @@
+{
+  "key": "a8aef364bf05",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "due_date:NCR-2026-040",
+  "object_id": "NCR-2026-040",
+  "clock": "2026-12-06T09:00:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:27:03+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/ncr_log.csv#NCR-2026-040"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps_registry.json#WPS-2026-07"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "digest",
+        "reason_code": "NCR_DUE_CHANGED",
+        "reason_ko": "NCR-2026-040 기한이 2026-12-23 → 2026-12-21로 앞당겨졌습니다(D-15). 묶음 보고에 넣습니다.",
+        "importance": "digest",
+        "evidence": [
+          {
+            "source": "revisions/NCR-2026-040#latest",
+            "locator": "due_date(수집본)",
+            "quote": "2026-12-21"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-040",
+            "locator": "due_date",
+            "quote": "2026-12-23"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-040",
+            "locator": "spec_ref",
+            "quote": "ASME VIII Div.1 UG-93"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          }
+        ],
+        "output": null,
+        "side_observations": [],
+        "not_claimed": []
+      }
+    }
+  ]
+}

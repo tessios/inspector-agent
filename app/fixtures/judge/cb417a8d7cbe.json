@@ -1,0 +1,80 @@
+{
+  "key": "cb417a8d7cbe",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "added:NCR-2026-041",
+  "object_id": "NCR-2026-041",
+  "clock": "2026-12-09T22:40:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-B"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T10:29:46+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/ncr_log.csv#NCR-2026-041"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inspection_schedule.ics#pjt-b-ut-2210-20261212@inspector.sample"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps_registry.json#WPS-2026-07"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "act",
+        "reason_code": "NEW_NCR_DUE_SOON",
+        "reason_ko": "A등급 NCR-2026-041이 신규 등록되었고 기한이 D-1입니다. 이 건의 재검사 계획을 만들어 두었습니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-041",
+            "locator": "due_date",
+            "quote": "2026-12-10"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-041",
+            "locator": "spec_ref",
+            "quote": "ASME VIII Div.1 UW-16"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          }
+        ],
+        "output": {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-041_action_plan.md"
+        },
+        "side_observations": [
+          "12/12 09:30 [UT] V-2210 노즐 경사각부 초음파 일정이 이미 V-2210로 잡혀 있어 재검사 슬롯을 그 일정에 붙일 수 있음(보수용접 완료 전제)"
+        ],
+        "not_claimed": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "key": "d4062332b44e",
+  "model_label": "offline:reference-judge/strong",
+  "event_key": "mail:Q-2026-118:9300000",
+  "object_id": "Q-2026-118",
+  "clock": "2026-12-09T22:20:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T10:29:41+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inbox/2026-12-09_quote_rev2.eml"
+          }
+        },
+        {
+          "name": "get_user_profile",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "ask_approval",
+        "reason_code": "QUOTE_OVER_LIMIT",
+        "reason_ko": "수정 견적 9,300,000원이 위임전결 한도 5,000,000원을 4,300,000원 넘습니다. 결재요청서 초안을 만들었습니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "본문 총액",
+            "quote": "총액: 9,300,000원 (부가세 포함)"
+          },
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "본문 증액",
+            "quote": "Rev.1(4,800,000원) 대비 +4,500,000원"
+          },
+          {
+            "source": "samples/profile.json",
+            "locator": "approval.limit_krw",
+            "quote": "\"limit_krw\": 5000000"
+          }
+        ],
+        "output": {
+          "type": "approval_request_draft",
+          "path": "out/Q-2026-118_Rev2_approval_request.md"
+        },
+        "approval_tool": "request_approval",
+        "not_claimed": [
+          "예산 확보 가능성",
+          "발주처 승인"
+        ],
+        "side_observations": [
+          "프로젝트 PJT-A 예산 항목으로 분류"
+        ]
+      }
+    }
+  ]
+}

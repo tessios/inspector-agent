@@ -1,0 +1,70 @@
+{
+  "key": "31d22e08524e",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "ics:pjt-a-pmi-1205-20261215@inspector.sample:location_change",
+  "object_id": "pjt-a-pmi-1205-20261215@inspector.sample",
+  "clock": "2026-12-09T09:10:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:45:46+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inspection_schedule.ics#pjt-a-pmi-1205-20261215@inspector.sample"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "act",
+        "reason_code": "LOCATION_CHANGED_CRITICAL",
+        "reason_ko": "[PMI] P-1205 배관 스풀 합금확인 장소가 'PJT-A 자재야드' → 'PJT-A 하역장(동문)'로 바뀌었습니다(D-6). 14일 안의 장소 변경은 중요 변동이라 묶음으로 미루지 않고 지금 알립니다 — 출입 허가·장비 반입·안전 조치를 다시 확인해야 합니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-pmi-1205-20261215@inspector.sample",
+            "locator": "SUMMARY",
+            "quote": "[PMI] P-1205 배관 스풀 합금확인"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-pmi-1205-20261215@inspector.sample",
+            "locator": "DTSTART",
+            "quote": "20261215T133000"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-038",
+            "locator": "due_date",
+            "quote": "2026-12-22"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-pmi-1205-20261215@inspector.sample",
+            "locator": "LOCATION",
+            "quote": "PJT-A 자재야드"
+          }
+        ],
+        "output": null,
+        "side_observations": [
+          "같은 설비 NCR-2026-038 재검사가 이 일정에 걸려 있음(기한 2026-12-22)"
+        ],
+        "not_claimed": []
+      }
+    }
+  ]
+}

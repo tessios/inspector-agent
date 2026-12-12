@@ -1,0 +1,37 @@
+# ── 비밀·개인 키 ──────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+.secrets
+
+# ── 파이썬 ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv-*/
+venv/
+
+# ── 실행 상태·임시 산출물 ─────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+app/runs_live/archive_*/
+app/runs_live_cli/
+app/runs/**/state/
+tmp/
+*.tmp
+*.log.bak
+
+# ── OS·편집기 ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

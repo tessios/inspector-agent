@@ -1,0 +1,85 @@
+{
+  "key": "92bb8eac04b8",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "due_date:NCR-2026-039",
+  "object_id": "NCR-2026-039",
+  "clock": "2026-12-14T08:20:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:45:43+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/ncr_log.csv#NCR-2026-039"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inspection_schedule.ics#pjt-a-hyd-1301-20261218@inspector.sample"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps_registry.json#WPS-2026-07"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "act",
+        "reason_code": "NCR_DUE_CHANGED_SOON",
+        "reason_ko": "NCR-2026-039 기한이 2026-12-20 → 2026-12-16로 앞당겨졌습니다(D-2). 보수·재검사 준비 일정을 앞으로 당겨야 합니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "revisions/NCR-2026-039#latest",
+            "locator": "due_date(수집본)",
+            "quote": "2026-12-16"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-039",
+            "locator": "due_date",
+            "quote": "2026-12-20"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-039",
+            "locator": "spec_ref",
+            "quote": "API 650 7.3"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          }
+        ],
+        "output": {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-039_action_plan.md"
+        },
+        "side_observations": [
+          "12/18 10:00 [수압시험] T-1301 저장탱크 일정이 이미 T-1301로 잡혀 있어 재검사 슬롯을 그 일정에 붙일 수 있음(보수용접 완료 전제)"
+        ],
+        "not_claimed": []
+      }
+    }
+  ]
+}

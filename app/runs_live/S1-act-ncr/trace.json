@@ -1,0 +1,219 @@
+{
+  "scenario_id": "S1-act-ncr",
+  "title": "행동 — 신규 A등급 NCR이 D-2로 들어온 순간 조치계획 초안을 만든다",
+  "purpose": "실제 유용성과 작업 완수를 보여주는 장면. 자료 조회부터 결과물까지 Deep Agents가 연결한다.",
+  "clock": "2026-12-09T20:40:00+09:00",
+  "mode": "live",
+  "events": [
+    {
+      "event_id": "S1-act-ncr",
+      "clock": "2026-12-09T20:40:00+09:00",
+      "input": {
+        "type": "csv_row_added",
+        "source": "samples/ncr_log.csv",
+        "object_id": "NCR-2026-037"
+      },
+      "change": {
+        "event_key": "added:NCR-2026-037",
+        "kind": "added",
+        "origin": "added",
+        "object_id": "NCR-2026-037",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "ncr_id": "NCR-2026-037",
+          "severity": "A",
+          "due_date": "2026-12-11",
+          "days_until_due": 2,
+          "equipment_tag": "V-1201",
+          "project_code": "PJT-A"
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "status=OPEN due_date=2026-12-11 그대로",
+        "conflict": false,
+        "reads": [
+          "samples/ncr_log.csv#NCR-2026-037 (row 7)"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_ADDED",
+          "detail": "kind=added fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 48
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "status=OPEN due_date=2026-12-11 그대로",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 2
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 9
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 2건, 일정 1건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 20
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "NEW_NCR_DUE_SOON",
+          "detail": "action=act model=cheap tools=1",
+          "llm_calls": 1,
+          "model": "ChatGoogleGenerativeAI",
+          "elapsed_ms": 7848
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=1 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 2
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "immediate",
+          "reason_code": "NEW_NCR_DUE_SOON",
+          "detail": "즉시 전달",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 120
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "cheap",
+        "intended_model": "google_genai:gemini-3.1-flash-lite",
+        "executed": "ChatGoogleGenerativeAI",
+        "fixture": {
+          "key": null,
+          "source": null,
+          "frozen_at": null
+        },
+        "router_signals": {
+          "has_attachment": false,
+          "has_link": false,
+          "asks_for_review": false,
+          "money_amount_present": false,
+          "document_review": false,
+          "ambiguous_decision": false,
+          "matched": []
+        },
+        "model_turns": 0,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/ncr_log.csv#NCR-2026-037"
+            }
+          }
+        ],
+        "prompt_chars": 6628,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "act",
+        "reason_code": "NEW_NCR_DUE_SOON",
+        "reason_ko": "A등급 NCR(NCR-2026-037)이 신규 등록되었으며 기한이 3일 이내(2일 남음)로 임박했습니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "row 7",
+            "quote": "ncr_id=NCR-2026-037 | project_code=PJT-A | equipment_tag=V-1201 | severity=A | raised_date=2026-12-09 | due_date=2026-12-11 | status=OPEN | closed_date= | disposition=보수용접 후 RT 재검사 필요 | owner=lee.sh | spec_ref=ASME VIII Div.1 UW-51 | description=원주방향 심 지시결함(indication) 검출 | doc_ref=ncr/2026/NCR-2026-037.pdf"
+          }
+        ],
+        "output": {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-037_action_plan.md"
+        },
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": {
+        "ok": true,
+        "checked": 1,
+        "failures": [],
+        "warnings": [],
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "row 7",
+            "quote": "ncr_id=NCR-2026-037 | project_code=PJT-A | equipment_tag=V-1201 | severity=A | raised_date=2026-12-09 | due_date=2026-12-11 | status=OPEN | closed_date= | disposition=보수용접 후 RT 재검사 필요 | owner=lee.sh | spec_ref=ASME VIII Div.1 UW-51 | description=원주방향 심 지시결함(indication) 검출 | doc_ref=ncr/2026/NCR-2026-037.pdf"
+          }
+        ]
+      },
+      "delivery": {
+        "when": "immediate",
+        "channel": "in_app_report",
+        "due_at": null,
+        "quiet_hours": false,
+        "override": null,
+        "note": "즉시 전달"
+      },
+      "alert": {
+        "alert_id": "alert-0008",
+        "fingerprint": "NCR-2026-037|due_soon|2026-12-11",
+        "fact_type": "due_soon",
+        "fact_value": "2026-12-11",
+        "channel": "in_app_report",
+        "when": "immediate"
+      },
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [
+        {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-037_action_plan.md",
+          "chars": 1181
+        }
+      ],
+      "history": [
+        "gate=collect result=pass reason=KIND_ADDED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=NEW_NCR_DUE_SOON model=ChatGoogleGenerativeAI llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=immediate reason=NEW_NCR_DUE_SOON llm_calls=0"
+      ],
+      "quiet": false,
+      "llm_calls": 1,
+      "speaks": true
+    }
+  ],
+  "summary": {
+    "events": 1,
+    "actions": {
+      "act": 1
+    },
+    "llm_calls": 1,
+    "artifacts": 1,
+    "gates_total": 7
+  }
+}

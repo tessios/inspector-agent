@@ -1,0 +1,61 @@
+{
+  "scenario_id": "S5-personalize",
+  "title": "개인화 — 같은 사건이라도 프로필이 다르면 판단이 달라진다",
+  "purpose": "개인화를 보여주는 장면이다. 사건 세트는 고정하고 profile.json 값만 바꿔 결과를 비교한다 — 같은 코드, 다른 판단.",
+  "clock": "2026-12-09T22:40:00+09:00",
+  "fixed_event_batch": [
+    "samples/inbox/2026-12-09_quote_rev2.eml (9,300,000원)",
+    "samples/ncr_log.csv#NCR-2026-037 (A, D-2, PJT-A)",
+    "samples/ncr_log.csv#NCR-2026-041 (A, D-1, PJT-B)",
+    "samples/credentials.json#API-570 (D-42 → 갱신 공고 추천 대상)"
+  ],
+  "variants": [
+    {
+      "variant_id": "V0-baseline",
+      "profile_patch": {},
+      "expected": [
+        {"event": "quote_rev2", "action": "ask_approval", "reason": "9,300,000 > 한도 5,000,000"},
+        {"event": "NCR-2026-037", "action": "act", "reason": "담당 PJT-A, A등급 D-2"},
+        {"event": "NCR-2026-041", "action": "silent", "reason": "PJT-B는 담당 아님 — 알림 대신 기록만"},
+        {"event": "API-570 renewal", "action": "digest", "reason": "D-42, 보유 자격이므로 갱신 안내 대상(묶음)"}
+      ]
+    },
+    {
+      "variant_id": "V1-limit-up",
+      "profile_patch": {"approval.limit_krw": 15000000},
+      "expected": [
+        {"event": "quote_rev2", "action": "silent", "reason": "한도 15,000,000 이내 — 결재 불필요, 기록만"},
+        {"event": "NCR-2026-037", "action": "act", "reason": "변동 없음"},
+        {"event": "NCR-2026-041", "action": "silent", "reason": "변동 없음"},
+        {"event": "API-570 renewal", "action": "digest", "reason": "변동 없음"}
+      ],
+      "why_it_matters": "결재 한도는 사용자가 직접 정하는 값이다. 같은 900만원대 견적이 한도에 따라 '결재 사안'과 '그냥 기록'으로 갈린다."
+    },
+    {
+      "variant_id": "V2-project-switch",
+      "profile_patch": {"projects": ["PJT-B"]},
+      "expected": [
+        {"event": "quote_rev2", "action": "silent", "reason": "PJT-A 자재·공사 건, 담당 아님"},
+        {"event": "NCR-2026-037", "action": "silent", "reason": "PJT-A, 담당 아님"},
+        {"event": "NCR-2026-041", "action": "act", "reason": "PJT-B, A등급 D-1 — 담당 프로젝트로 전환되어 즉시"},
+        {"event": "API-570 renewal", "action": "digest", "reason": "변동 없음"}
+      ],
+      "why_it_matters": "담당 프로젝트가 바뀌면 같은 NCR 목록에서 반응 대상이 통째로 바뀐다(알림 목록이 아니라 판단 기준이 바뀐다)."
+    },
+    {
+      "variant_id": "V3-cert-removed",
+      "profile_patch": {"certifications_held": ["API 510", "ASNT-VT-II"]},
+      "expected": [
+        {"event": "quote_rev2", "action": "ask_approval", "reason": "변동 없음"},
+        {"event": "NCR-2026-037", "action": "act", "reason": "변동 없음"},
+        {"event": "NCR-2026-041", "action": "silent", "reason": "변동 없음"},
+        {"event": "API-570 renewal", "action": "silent", "reason": "보유하지 않은 자격의 갱신 안내는 추천하지 않음"}
+      ],
+      "why_it_matters": "'자격이 없으면 관련 공고를 추천하지 않는다'를 실제로 지킨다. 관심사 기반 추천이 아니라 자격 기반 필터."
+    }
+  ],
+  "comparison_table_columns": ["variant", "event", "action", "reason_code", "llm_model", "output_artifact"],
+  "judge_point": "코드는 그대로 두고 profile.json 한 줄만 바꿔 네 가지 결과를 만든다. 개인화가 프롬프트 문구가 아니라 판단 입력임을 보여준다.",
+  "replay": "python -m inspector replay --scenario scenarios/05_personalize.json --variant V2-project-switch --clock 2026-12-09T22:40:00+09:00",
+  "artifacts_for_video": ["V0 vs V1 결과 비교표", "프로필 한 줄 수정 → 재실행 화면"]
+}

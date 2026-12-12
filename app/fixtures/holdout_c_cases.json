@@ -1,0 +1,103 @@
+{
+  "_note": "홀드아웃 C(3차) 8건의 입력 fixture — A·B를 실행한 뒤, B의 결함 2건을 보완(server_timing·ICS STATUS:CANCELLED)한 시점에 새로 작성했다(2026-12-12). 사건·파일 모두 A·B와 겹치지 않는다. 라벨은 DESIGN §4 규칙에서 도출했고 결과를 보고 고치지 않았다.",
+  "C01": {
+    "clock": "2026-12-14T08:20:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "csv_row_changed",
+      "source": "samples/ncr_log.csv",
+      "row": "NCR-2026-039",
+      "changed_fields": {
+        "due_date": {
+          "before": "2026-12-20",
+          "after": "2026-12-16"
+        }
+      }
+    }
+  },
+  "C02": {
+    "clock": "2026-12-10T09:40:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "csv_row_changed",
+      "source": "samples/ncr_log.csv",
+      "row": "NCR-2026-038",
+      "changed_fields": {
+        "due_date": {
+          "before": "2026-12-22",
+          "after": "2026-12-29"
+        }
+      }
+    }
+  },
+  "C03": {
+    "clock": "2026-12-16T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "ics_event_changed",
+      "source": "samples/inspection_schedule.ics",
+      "event": {
+        "uid": "pjt-a-hyd-1301-20261218",
+        "change": "time_shift",
+        "after_dtstart": "20261218T140000"
+      }
+    }
+  },
+  "C04": {
+    "clock": "2026-12-09T09:10:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "ics_event_changed",
+      "source": "samples/inspection_schedule.ics",
+      "event": {
+        "uid": "pjt-a-pmi-1205-20261215",
+        "change": "location_change",
+        "after_location": "PJT-A 하역장(동문)"
+      }
+    }
+  },
+  "C05": {
+    "clock": "2026-12-12T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "wps_expiry_scan",
+      "source": "samples/wps_registry.json",
+      "event": {
+        "wps_no": "WPS-2026-07"
+      }
+    }
+  },
+  "C06": {
+    "clock": "2026-12-15T09:30:00+09:00",
+    "seed": "rejected_quote",
+    "input": {
+      "type": "mail_received",
+      "source": "fixtures/holdout/2026-12-15_quote_q2026-118_resend_same.eml",
+      "event": {}
+    }
+  },
+  "C07": {
+    "clock": "2026-12-09T09:20:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "ics_event_changed",
+      "source": "samples/inspection_schedule.ics",
+      "event": {
+        "uid": "pjt-a-hyd-1301-20261218",
+        "change": "cancelled"
+      }
+    }
+  },
+  "C08": {
+    "clock": "2026-12-15T08:40:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "cert_notice",
+      "source": "fixtures/holdout/2026-12-15_cert_notice_api571.eml",
+      "event": {
+        "cert_code": "API 571",
+        "notice_ref": "fixtures/holdout/2026-12-15_cert_notice_api571.eml"
+      }
+    }
+  }
+}

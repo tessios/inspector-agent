@@ -1,0 +1,56 @@
+{
+  "key": "4209a6baa2da",
+  "model_label": "offline:reference-judge/strong",
+  "event_key": "notice:API 580",
+  "object_id": "NOTICE-API 580",
+  "clock": "2026-12-09T09:00:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T10:29:26+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "fixtures/eval/2026-12-10_api580_notice.eml"
+          }
+        },
+        {
+          "name": "get_user_profile",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "silent",
+        "reason_code": "NOT_QUALIFIED",
+        "reason_ko": "API 580 갱신 공고입니다. 보유 자격이 아니어서 추천하지 않습니다.",
+        "importance": "none",
+        "evidence": [
+          {
+            "source": "fixtures/eval/2026-12-10_api580_notice.eml",
+            "locator": "본문",
+            "quote": "- 대상 자격: API 580 (Risk-Based Inspection)"
+          }
+        ],
+        "output": null,
+        "not_claimed": []
+      }
+    }
+  ]
+}

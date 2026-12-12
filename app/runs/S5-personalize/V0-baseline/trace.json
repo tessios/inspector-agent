@@ -1,0 +1,818 @@
+{
+  "scenario_id": "S5-personalize",
+  "variant": "V0-baseline",
+  "profile_patch": {},
+  "clock": "2026-12-09T22:40:00+09:00",
+  "mode": "offline-fixture",
+  "events": [
+    {
+      "event_id": "quote_rev2",
+      "clock": "2026-12-09T22:40:00+09:00",
+      "input": {
+        "type": "mail_received",
+        "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+        "object_id": "Q-2026-118"
+      },
+      "change": {
+        "event_key": "mail:Q-2026-118:9300000",
+        "kind": "modified",
+        "origin": "mail",
+        "object_id": "Q-2026-118",
+        "material": true,
+        "fields": {
+          "amount_krw": {
+            "before": 4800000,
+            "after": 9300000
+          }
+        },
+        "facts": {
+          "project_code": "PJT-A",
+          "amount_krw": 9300000,
+          "previous_amount": 4800000,
+          "instruction_like": []
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "본문 대조 총액 9,300,000원 일치 / Rev.1 폐기 명시 확인",
+        "conflict": false,
+        "reads": [
+          "samples/inbox/2026-12-09_quote_rev2.eml"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_MODIFIED",
+          "detail": "kind=modified fields=['amount_krw'] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 47
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "본문 대조 총액 9,300,000원 일치 / Rev.1 폐기 명시 확인",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 4
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 12
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 0건, 일정 0건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 6
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "QUOTE_OVER_LIMIT",
+          "detail": "action=ask_approval model=strong tools=2",
+          "llm_calls": 1,
+          "model": "offline:reference-judge/strong",
+          "elapsed_ms": 55
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=4 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 9
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "immediate",
+          "reason_code": "QUOTE_OVER_LIMIT",
+          "detail": "결재가 걸린 사안 — 조용한 시간에도 전달(프로필 예외)",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 94
+        },
+        {
+          "gate": "g_approval",
+          "result": "defer",
+          "reason_code": null,
+          "detail": "approval_id=APR-0001 draft=./app/runs/S5-personalize/V0-baseline/out/Q-2026-118_Rev2_approval_request.md",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "strong",
+        "intended_model": "google_genai:gemini-3.5-flash-lite",
+        "executed": "offline:reference-judge/strong",
+        "fixture": {
+          "key": "94ffab22ced6",
+          "source": "fixture",
+          "frozen_at": "2026-12-12T12:26:55+09:00"
+        },
+        "router_signals": {
+          "has_attachment": true,
+          "has_link": false,
+          "asks_for_review": true,
+          "money_amount_present": true,
+          "document_review": false,
+          "ambiguous_decision": false,
+          "matched": [
+            "has_attachment",
+            "asks_for_review",
+            "money_amount_present"
+          ]
+        },
+        "model_turns": 2,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/inbox/2026-12-09_quote_rev2.eml"
+            }
+          },
+          {
+            "name": "get_user_profile",
+            "args": {}
+          }
+        ],
+        "prompt_chars": 5381,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "ask_approval",
+        "reason_code": "QUOTE_OVER_LIMIT",
+        "reason_ko": "수정 견적 9,300,000원이 위임전결 한도 5,000,000원을 4,300,000원 넘습니다. 결재요청서 초안을 만들었습니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "본문 총액",
+            "quote": "총액: 9,300,000원 (부가세 포함)"
+          },
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "본문 증액",
+            "quote": "Rev.1(4,800,000원) 대비 +4,500,000원"
+          },
+          {
+            "source": "samples/profile.json",
+            "locator": "approval.limit_krw",
+            "quote": "\"limit_krw\": 5000000"
+          }
+        ],
+        "output": {
+          "type": "approval_request_draft",
+          "path": "out/Q-2026-118_Rev2_approval_request.md"
+        },
+        "not_claimed": [
+          "예산 확보 가능성",
+          "발주처 승인"
+        ],
+        "side_observations": [
+          "프로젝트 PJT-A 예산 항목으로 분류"
+        ],
+        "next_step_for_user": null,
+        "approval_tool": "request_approval"
+      },
+      "verified": {
+        "ok": true,
+        "checked": 4,
+        "failures": [],
+        "warnings": [
+          "금액 재계산 통과: 4,800,000 + 4,500,000 = 9,300,000"
+        ],
+        "evidence": [
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "본문 총액",
+            "quote": "총액: 9,300,000원 (부가세 포함)"
+          },
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "본문 증액",
+            "quote": "Rev.1(4,800,000원) 대비 +4,500,000원"
+          },
+          {
+            "source": "samples/profile.json",
+            "locator": "approval.limit_krw",
+            "quote": "\"limit_krw\": 5000000"
+          }
+        ]
+      },
+      "delivery": {
+        "when": "immediate",
+        "channel": "in_app_report",
+        "due_at": null,
+        "quiet_hours": true,
+        "override": "결재가 걸린 사안 — 조용한 시간에도 전달(프로필 예외)",
+        "note": "결재가 걸린 사안 — 조용한 시간에도 전달(프로필 예외)"
+      },
+      "alert": {
+        "alert_id": "alert-0008",
+        "fingerprint": "Q-2026-118|quote_over_limit|9300000",
+        "fact_type": "quote_over_limit",
+        "fact_value": "9300000",
+        "channel": "in_app_report",
+        "when": "immediate"
+      },
+      "approval": {
+        "approval_id": "APR-0001",
+        "object_id": "Q-2026-118",
+        "action": "defer",
+        "reason_ko": "러너 기본 응답 — 승인 대기 상태로 남김",
+        "draft_path": "./app/runs/S5-personalize/V0-baseline/out/Q-2026-118_Rev2_approval_request.md",
+        "fingerprint": null,
+        "decided_at": "2026-12-09T22:40:00+09:00"
+      },
+      "interrupts": [
+        {
+          "type": "approval",
+          "object_id": "Q-2026-118",
+          "draft": "./app/runs/S5-personalize/V0-baseline/out/Q-2026-118_Rev2_approval_request.md",
+          "summary": "수정 견적 9,300,000원이 위임전결 한도 5,000,000원을 4,300,000원 넘습니다. 결재요청서 초안을 만들었습니다.",
+          "reason_code": "QUOTE_OVER_LIMIT",
+          "amount_krw": 9300000,
+          "limit_krw": 5000000,
+          "options": [
+            "approve",
+            "reject",
+            "defer"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "approval_request_draft",
+          "path": "out/Q-2026-118_Rev2_approval_request.md",
+          "chars": 670
+        }
+      ],
+      "history": [
+        "gate=collect result=pass reason=KIND_MODIFIED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=QUOTE_OVER_LIMIT model=offline:reference-judge/strong llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=immediate reason=QUOTE_OVER_LIMIT llm_calls=0",
+        "gate=approval result=defer llm_calls=0"
+      ],
+      "quiet": false,
+      "llm_calls": 1,
+      "speaks": true
+    },
+    {
+      "event_id": "NCR-2026-037",
+      "clock": "2026-12-09T22:40:00+09:00",
+      "input": {
+        "type": "csv_row_added",
+        "source": "samples/ncr_log.csv",
+        "object_id": "NCR-2026-037"
+      },
+      "change": {
+        "event_key": "added:NCR-2026-037",
+        "kind": "added",
+        "origin": "added",
+        "object_id": "NCR-2026-037",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "ncr_id": "NCR-2026-037",
+          "severity": "A",
+          "due_date": "2026-12-11",
+          "days_until_due": 2,
+          "equipment_tag": "V-1201",
+          "project_code": "PJT-A"
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "status=OPEN due_date=2026-12-11 그대로",
+        "conflict": false,
+        "reads": [
+          "samples/ncr_log.csv#NCR-2026-037 (row 7)"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_ADDED",
+          "detail": "kind=added fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 48
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "status=OPEN due_date=2026-12-11 그대로",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 1
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 2건, 일정 1건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 13
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "NEW_NCR_DUE_SOON",
+          "detail": "action=act model=cheap tools=3",
+          "llm_calls": 1,
+          "model": "offline:reference-judge/cheap",
+          "elapsed_ms": 50
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=4 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 5
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "immediate",
+          "reason_code": "NEW_NCR_DUE_SOON",
+          "detail": "3일 내 마감 — 미루지 않음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 96
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "cheap",
+        "intended_model": "google_genai:gemini-3.1-flash-lite",
+        "executed": "offline:reference-judge/cheap",
+        "fixture": {
+          "key": "ccb4855a67c0",
+          "source": "fixture",
+          "frozen_at": "2026-12-12T10:29:06+09:00"
+        },
+        "router_signals": {
+          "has_attachment": false,
+          "has_link": false,
+          "asks_for_review": false,
+          "money_amount_present": false,
+          "document_review": false,
+          "ambiguous_decision": false,
+          "matched": []
+        },
+        "model_turns": 2,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/ncr_log.csv#NCR-2026-037"
+            }
+          },
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample"
+            }
+          },
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/wps_registry.json#WPS-2026-07"
+            }
+          }
+        ],
+        "prompt_chars": 6767,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "act",
+        "reason_code": "NEW_NCR_DUE_SOON",
+        "reason_ko": "A등급 NCR-2026-037이 신규 등록되었고 기한이 D-2입니다. 이 건의 재검사 계획을 만들어 두었습니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "due_date",
+            "quote": "2026-12-11"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "spec_ref",
+            "quote": "ASME VIII Div.1 UW-51"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample",
+            "locator": "DESCRIPTION",
+            "quote": "WPS=WPS-2026-07"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          }
+        ],
+        "output": {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-037_action_plan.md"
+        },
+        "not_claimed": [],
+        "side_observations": [
+          "12/11 09:00 [RT] V-1201 원주방향 심 검사 일정이 이미 V-1201로 잡혀 있어 재검사 슬롯을 그 일정에 붙일 수 있음(보수용접 완료 전제)",
+          "같은 설비 NCR-2026-033이 보수용접 절차서 재승인 진행 중 상태로 열려 있어 재검사 전에 WPS 재승인이 필요",
+          "같은 설비 NCR-2026-036이 용접사 자격 확인서 재발급 요청 상태로 열려 있어 재검사 전에 WPS 재승인이 필요"
+        ],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": {
+        "ok": true,
+        "checked": 4,
+        "failures": [],
+        "warnings": [],
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "due_date",
+            "quote": "2026-12-11"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "spec_ref",
+            "quote": "ASME VIII Div.1 UW-51"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample",
+            "locator": "DESCRIPTION",
+            "quote": "WPS=WPS-2026-07"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          }
+        ]
+      },
+      "delivery": {
+        "when": "immediate",
+        "channel": "in_app_report",
+        "due_at": null,
+        "quiet_hours": true,
+        "override": "3일 내 마감 — 미루지 않음",
+        "note": "3일 내 마감 — 미루지 않음"
+      },
+      "alert": {
+        "alert_id": "alert-0009",
+        "fingerprint": "NCR-2026-037|due_soon|2026-12-11",
+        "fact_type": "due_soon",
+        "fact_value": "2026-12-11",
+        "channel": "in_app_report",
+        "when": "immediate"
+      },
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [
+        {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-037_action_plan.md",
+          "chars": 1128
+        }
+      ],
+      "history": [
+        "gate=collect result=pass reason=KIND_ADDED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=NEW_NCR_DUE_SOON model=offline:reference-judge/cheap llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=immediate reason=NEW_NCR_DUE_SOON llm_calls=0"
+      ],
+      "quiet": false,
+      "llm_calls": 1,
+      "speaks": true
+    },
+    {
+      "event_id": "NCR-2026-041",
+      "clock": "2026-12-09T22:40:00+09:00",
+      "input": {
+        "type": "csv_row_added",
+        "source": "samples/ncr_log.csv",
+        "object_id": "NCR-2026-041"
+      },
+      "change": {
+        "event_key": "added:NCR-2026-041",
+        "kind": "added",
+        "origin": "added",
+        "object_id": "NCR-2026-041",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "ncr_id": "NCR-2026-041",
+          "severity": "A",
+          "due_date": "2026-12-10",
+          "days_until_due": 1,
+          "equipment_tag": "V-2210",
+          "project_code": "PJT-B"
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "status=OPEN due_date=2026-12-10 그대로",
+        "conflict": false,
+        "reads": [
+          "samples/ncr_log.csv#NCR-2026-041 (row 11)"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_ADDED",
+          "detail": "kind=added fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 46
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "status=OPEN due_date=2026-12-10 그대로",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 2
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "silent",
+          "reason_code": "OUT_OF_SCOPE_PROJECT",
+          "detail": "PJT-B는 담당 프로젝트(PJT-A) 밖 — 기록만",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "llm": {},
+      "decision": {
+        "action": "silent",
+        "reason_code": "OUT_OF_SCOPE_PROJECT",
+        "reason_ko": "PJT-B 프로젝트는 담당이 아니어서 기록만 남깁니다.",
+        "importance": "none",
+        "evidence": [],
+        "output": null,
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": null,
+      "delivery": null,
+      "alert": null,
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [],
+      "history": [
+        "gate=collect result=pass reason=KIND_ADDED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=silent reason=OUT_OF_SCOPE_PROJECT llm_calls=0"
+      ],
+      "quiet": true,
+      "llm_calls": 0,
+      "speaks": false
+    },
+    {
+      "event_id": "API-570 renewal",
+      "clock": "2026-12-09T22:40:00+09:00",
+      "input": {
+        "type": "cert_expiry_scan",
+        "source": "samples/credentials.json",
+        "object_id": "CERT-API 570"
+      },
+      "change": {
+        "event_key": "cert:API 570:42",
+        "kind": "threshold_crossed",
+        "origin": "scan",
+        "object_id": "CERT-API 570",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "cert_code": "API 570",
+          "days_until_expiry": 42
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "자격 대장 원문 재확인",
+        "conflict": false,
+        "reads": [
+          "samples/credentials.json"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_THRESHOLD_CROSSED",
+          "detail": "kind=threshold_crossed fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 2
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "자격 대장 원문 재확인",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 0
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 0건, 일정 0건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 9
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "CERT_RENEWAL_SOON",
+          "detail": "action=digest model=cheap tools=1",
+          "llm_calls": 1,
+          "model": "offline:reference-judge/cheap",
+          "elapsed_ms": 140
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=1 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 1
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "digest",
+          "reason_code": "CERT_RENEWAL_SOON",
+          "detail": "묶음 브리핑 08:30에 함께 보고",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 36
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "cheap",
+        "intended_model": "google_genai:gemini-3.1-flash-lite",
+        "executed": "offline:reference-judge/cheap",
+        "fixture": {
+          "key": "5ecabddd2cc8",
+          "source": "fixture",
+          "frozen_at": "2026-12-12T10:29:25+09:00"
+        },
+        "router_signals": {
+          "has_attachment": false,
+          "has_link": false,
+          "asks_for_review": false,
+          "money_amount_present": false,
+          "document_review": false,
+          "ambiguous_decision": false,
+          "matched": []
+        },
+        "model_turns": 2,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/credentials.json#API 570"
+            }
+          }
+        ],
+        "prompt_chars": 4572,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "digest",
+        "reason_code": "CERT_RENEWAL_SOON",
+        "reason_ko": "API 570 만료가 D-42(2027-01-20)입니다. 갱신 신청 리드타임 안이라 오늘 묶음 보고에 넣습니다.",
+        "importance": "digest",
+        "evidence": [
+          {
+            "source": "samples/credentials.json#API 570",
+            "locator": "expires",
+            "quote": "2027-01-20"
+          }
+        ],
+        "output": null,
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": {
+        "ok": true,
+        "checked": 1,
+        "failures": [],
+        "warnings": [],
+        "evidence": [
+          {
+            "source": "samples/credentials.json#API 570",
+            "locator": "expires",
+            "quote": "2027-01-20"
+          }
+        ]
+      },
+      "delivery": {
+        "when": "digest",
+        "channel": "in_app_report",
+        "due_at": "2026-12-10T08:30:00+09:00",
+        "quiet_hours": true,
+        "override": null,
+        "note": "묶음 브리핑 08:30에 함께 보고"
+      },
+      "alert": {
+        "alert_id": "alert-0010",
+        "fingerprint": "CERT-API 570|cert_renewal|API 570:2027-01-20",
+        "fact_type": "cert_renewal",
+        "fact_value": "API 570:2027-01-20",
+        "channel": "in_app_report",
+        "when": "digest"
+      },
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [],
+      "history": [
+        "gate=collect result=pass reason=KIND_THRESHOLD_CROSSED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=CERT_RENEWAL_SOON model=offline:reference-judge/cheap llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=digest reason=CERT_RENEWAL_SOON llm_calls=0"
+      ],
+      "quiet": true,
+      "llm_calls": 1,
+      "speaks": false
+    }
+  ],
+  "summary": {
+    "events": 4,
+    "actions": {
+      "ask_approval": 1,
+      "act": 1,
+      "silent": 1,
+      "digest": 1
+    },
+    "llm_calls": 3,
+    "artifacts": 2,
+    "gates_total": 25
+  }
+}

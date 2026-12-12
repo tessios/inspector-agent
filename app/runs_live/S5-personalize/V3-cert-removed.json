@@ -1,0 +1,83 @@
+{
+  "table": [
+    {
+      "variant": "V3-cert-removed",
+      "event": "quote_rev2",
+      "action": "ask_approval",
+      "reason_code": "QUOTE_OVER_LIMIT",
+      "model": "strong",
+      "artifact": "out/Q-2026-118_approval_request_draft.md",
+      "expected": "ask_approval",
+      "match": true
+    },
+    {
+      "variant": "V3-cert-removed",
+      "event": "NCR-2026-037",
+      "action": "act",
+      "reason_code": "NEW_NCR_DUE_SOON",
+      "model": "cheap",
+      "artifact": "out/NCR-2026-037_action_plan.md",
+      "expected": "act",
+      "match": true
+    },
+    {
+      "variant": "V3-cert-removed",
+      "event": "NCR-2026-041",
+      "action": "silent",
+      "reason_code": "OUT_OF_SCOPE_PROJECT",
+      "model": "-",
+      "artifact": "-",
+      "expected": "silent",
+      "match": true
+    },
+    {
+      "variant": "V3-cert-removed",
+      "event": "API-570 renewal",
+      "action": "silent",
+      "reason_code": "NOT_QUALIFIED",
+      "model": "cheap",
+      "artifact": "-",
+      "expected": "silent",
+      "match": true
+    }
+  ],
+  "variant": {
+    "variant_id": "V3-cert-removed",
+    "profile_patch": {
+      "certifications_held": [
+        "API 510",
+        "ASNT-VT-II"
+      ]
+    },
+    "events": [
+      {
+        "event": "quote_rev2",
+        "action": "ask_approval",
+        "reason_code": "QUOTE_OVER_LIMIT",
+        "llm_calls": 1,
+        "artifact": "out/Q-2026-118_approval_request_draft.md"
+      },
+      {
+        "event": "NCR-2026-037",
+        "action": "act",
+        "reason_code": "NEW_NCR_DUE_SOON",
+        "llm_calls": 1,
+        "artifact": "out/NCR-2026-037_action_plan.md"
+      },
+      {
+        "event": "NCR-2026-041",
+        "action": "silent",
+        "reason_code": "OUT_OF_SCOPE_PROJECT",
+        "llm_calls": 0,
+        "artifact": null
+      },
+      {
+        "event": "API-570 renewal",
+        "action": "silent",
+        "reason_code": "NOT_QUALIFIED",
+        "llm_calls": 1,
+        "artifact": null
+      }
+    ]
+  }
+}
