@@ -1,0 +1,65 @@
+{
+  "key": "2ec4787ef6c6",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "ics:pjt-a-rt-1201-20261211@inspector.sample:cancelled",
+  "object_id": "pjt-a-rt-1201-20261211@inspector.sample",
+  "clock": "2026-12-09T09:00:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T10:29:14+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "act",
+        "reason_code": "SCHEDULE_CANCELLED_NEAR",
+        "reason_ko": "12/11 09:00 [RT] V-1201 원주방향 심 검사 일정이 취소되었습니다(D-2). 같은 설비 검사 일정을 다시 잡아야 합니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample",
+            "locator": "SUMMARY",
+            "quote": "[RT] V-1201 원주방향 심 검사"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample",
+            "locator": "DTSTART",
+            "quote": "20261211T090000"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-033",
+            "locator": "due_date",
+            "quote": "2026-12-16"
+          }
+        ],
+        "output": null,
+        "side_observations": [
+          "같은 설비 NCR-2026-033 재검사가 이 일정에 걸려 있음(기한 2026-12-16)"
+        ],
+        "not_claimed": []
+      }
+    }
+  ]
+}

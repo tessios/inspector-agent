@@ -1,0 +1,43 @@
+{
+  "_note": "사용자 프로필(개인화 입력). 이 파일의 값 하나를 바꾸면 에이전트의 행동이 달라져야 한다 — 심사 항목 '개인화 15점'의 시연 재료.",
+  "user_id": "u-insp-001",
+  "display_name": "검사원 P.",
+  "role": "품질검사(QC) 엔지니어",
+  "goal": "검사·행정 누락 0건 (NCR 기한 초과 0, 자격·WPS 만료 0, 결재 지연 0)",
+  "preference": "결재가 걸리는 순간에만 말해라. 그 외에는 조용히 기록만 남겨라.",
+  "projects": [
+    "PJT-A"
+  ],
+  "approval": {
+    "limit_krw": 5000000,
+    "currency": "KRW",
+    "approver_role": "품질팀장",
+    "basis": "PJT-A 위임전결 규정(가상) — 500만원 초과 시 품질팀장 결재"
+  },
+  "certifications_held": [
+    "API 510",
+    "API 570",
+    "ASNT-VT-II"
+  ],
+  "interests": {
+    "cert_renewal_notices": true,
+    "training_notices": false
+  },
+  "alert_policy": {
+    "channel": "in_app_report",
+    "immediate_if_due_within_days": 3,
+    "important_change_within_days": 14,
+    "immediate_if_amount_over_limit": true,
+    "digest_times": [
+      "08:30",
+      "12:30",
+      "17:30"
+    ],
+    "quiet_hours": [
+      "22:00",
+      "07:00"
+    ],
+    "max_alerts_per_day": 6
+  },
+  "language": "ko"
+}

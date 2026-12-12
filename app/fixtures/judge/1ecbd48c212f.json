@@ -1,0 +1,64 @@
+{
+  "key": "1ecbd48c212f",
+  "model_label": "offline:reference-judge/strong",
+  "event_key": "wps:WPS-2026-11:2027-03-17",
+  "object_id": "WPS-2026-11",
+  "clock": "2026-12-18T09:00:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:26:59+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps_registry.json#WPS-2026-11"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps/WPS-2026-11_signed_excerpt.txt"
+          }
+        },
+        {
+          "name": "lookup_rulebook",
+          "args": {
+            "topic": "QW-200"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "digest",
+        "reason_code": "WPS_EXPIRY_SOON",
+        "reason_ko": "WPS-2026-11 만료 D-89 — 갱신 준비를 묶음 보고에 넣습니다.",
+        "importance": "digest",
+        "evidence": [
+          {
+            "source": "samples/wps_registry.json#WPS-2026-11",
+            "locator": "expires",
+            "quote": "2027-03-17"
+          }
+        ],
+        "output": null,
+        "not_claimed": []
+      }
+    }
+  ]
+}

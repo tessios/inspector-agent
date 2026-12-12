@@ -1,0 +1,80 @@
+{
+  "table": [
+    {
+      "variant": "V1-limit-up",
+      "event": "quote_rev2",
+      "action": "silent",
+      "reason_code": "NO_APPROVAL_NEEDED",
+      "model": "strong",
+      "artifact": "-",
+      "expected": "silent",
+      "match": true
+    },
+    {
+      "variant": "V1-limit-up",
+      "event": "NCR-2026-037",
+      "action": "act",
+      "reason_code": "NEW_NCR_DUE_SOON",
+      "model": "cheap",
+      "artifact": "out/NCR-2026-037_action_plan.md",
+      "expected": "act",
+      "match": true
+    },
+    {
+      "variant": "V1-limit-up",
+      "event": "NCR-2026-041",
+      "action": "silent",
+      "reason_code": "OUT_OF_SCOPE_PROJECT",
+      "model": "-",
+      "artifact": "-",
+      "expected": "silent",
+      "match": true
+    },
+    {
+      "variant": "V1-limit-up",
+      "event": "API-570 renewal",
+      "action": "digest",
+      "reason_code": "CERT_RENEWAL_SOON",
+      "model": "cheap",
+      "artifact": "-",
+      "expected": "digest",
+      "match": true
+    }
+  ],
+  "variant": {
+    "variant_id": "V1-limit-up",
+    "profile_patch": {
+      "approval.limit_krw": 15000000
+    },
+    "events": [
+      {
+        "event": "quote_rev2",
+        "action": "silent",
+        "reason_code": "NO_APPROVAL_NEEDED",
+        "llm_calls": 1,
+        "artifact": null
+      },
+      {
+        "event": "NCR-2026-037",
+        "action": "act",
+        "reason_code": "NEW_NCR_DUE_SOON",
+        "llm_calls": 1,
+        "artifact": "out/NCR-2026-037_action_plan.md"
+      },
+      {
+        "event": "NCR-2026-041",
+        "action": "silent",
+        "reason_code": "OUT_OF_SCOPE_PROJECT",
+        "llm_calls": 0,
+        "artifact": null
+      },
+      {
+        "event": "API-570 renewal",
+        "action": "digest",
+        "reason_code": "CERT_RENEWAL_SOON",
+        "llm_calls": 1,
+        "artifact": null
+      }
+    ]
+  }
+}

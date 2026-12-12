@@ -1,0 +1,25 @@
+[project]
+name = "inspector"
+version = "0.1.0"
+description = "「인스펙터」 — 플랜트 품질검사 퍼스널 에이전트. 7관문 엔진 + Deep Agents 판단 노드"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.0",
+    "deepagents>=0.7",
+    "langchain>=1.0",
+    "langchain-core>=1.0",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# 실모델 모드(선택). API 키가 있을 때만 필요하다.
+live = ["langchain-google-genai>=2.0", "langchain-anthropic>=1.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["inspector*"]

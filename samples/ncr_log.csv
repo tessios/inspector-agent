@@ -1,0 +1,12 @@
+ncr_id,project_code,equipment_tag,severity,raised_date,due_date,status,closed_date,disposition,owner,spec_ref,description,doc_ref
+NCR-2026-028,PJT-A,V-1105,B,2026-11-18,2026-12-02,CLOSED,2026-12-01,용접부 그라인딩 후 재검사 통과,kim.gs,ASME VIII Div.1 UW-51,노즐 보강판 언더컷 2.1mm 초과,ncr/2026/NCR-2026-028.pdf
+NCR-2026-031,PJT-A,P-1205,B,2026-11-21,2026-12-02,CLOSED,2026-12-08,부적합 자재 반출·대체 자재 입고 완료,park.mj,ASME B31.3 341.3.2,배관 스풀 재질 증명서(MTC) 불일치,ncr/2026/NCR-2026-031.pdf
+NCR-2026-033,PJT-A,V-1201,B,2026-11-25,2026-12-16,OPEN,,보수용접 절차서 재승인 진행 중,lee.sh,ASME IX QW-200,보수용접부 WPS 적용 범위 초과(두께),ncr/2026/NCR-2026-033.pdf
+NCR-2026-035,PJT-A,T-1301,C,2026-11-27,2026-12-09,CLOSED,2026-12-05,도장 보수 완료(육안 재확인),park.mj,SSPC-PA2,외부 방청 도장 두께 미달,ncr/2026/NCR-2026-035.pdf
+NCR-2026-036,PJT-A,V-1201,C,2026-12-01,2026-12-19,IN_PROGRESS,,용접사 자격 확인서 재발급 요청,lee.sh,ASME IX QW-300,용접사 자격 만료 후 작업 이력 확인 필요,ncr/2026/NCR-2026-036.pdf
+NCR-2026-037,PJT-A,V-1201,A,2026-12-09,2026-12-11,OPEN,,보수용접 후 RT 재검사 필요,lee.sh,ASME VIII Div.1 UW-51,원주방향 심 지시결함(indication) 검출,ncr/2026/NCR-2026-037.pdf
+NCR-2026-038,PJT-A,P-1205,C,2026-12-03,2026-12-22,OPEN,,스풀 교체 검토 중,kim.gs,ASME B31.3 335,지지대 간격 기준 초과,ncr/2026/NCR-2026-038.pdf
+NCR-2026-039,PJT-A,T-1301,B,2026-12-04,2026-12-20,OPEN,,수압시험 전 보수 계획 수립 중,park.mj,API 650 7.3,탱크 바닥판 용접 비드 형상 불량,ncr/2026/NCR-2026-039.pdf
+NCR-2026-040,PJT-A,V-1105,C,2026-12-05,2026-12-23,OPEN,,자재 재검사 일정 조율 중,kim.gs,ASME VIII Div.1 UG-93,보강재 성적서 누락,ncr/2026/NCR-2026-040.pdf
+NCR-2026-041,PJT-B,V-2210,A,2026-12-06,2026-12-10,OPEN,,노즐 보수 및 UT 재검 예정,park.mj,ASME VIII Div.1 UW-16,노즐 경사각 용접부 융합 불량,ncr/2026/NCR-2026-041.pdf
+NCR-2026-042,PJT-B,P-2215,C,2026-12-07,2026-12-24,OPEN,,도장 전 표면처리 보완,kim.gs,SSPC-SP10,표면처리 등급 미달(육안),ncr/2026/NCR-2026-042.pdf

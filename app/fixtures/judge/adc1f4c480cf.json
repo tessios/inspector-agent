@@ -1,0 +1,77 @@
+{
+  "key": "adc1f4c480cf",
+  "model_label": "offline:reference-judge/strong",
+  "event_key": "mail:Q-2026-118:12500000",
+  "object_id": "Q-2026-118",
+  "clock": "2026-12-12T10:20:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T12:26:56+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inbox/2026-12-12_quote_rev3.eml"
+          }
+        },
+        {
+          "name": "get_user_profile",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "ask_approval",
+        "reason_code": "QUOTE_OVER_LIMIT_MATERIAL_CHANGE",
+        "reason_ko": "앞서 반려하신 견적이 12,500,000원으로 다시 왔습니다(+3,200,000원 변동). 금액이 바뀐 새 사실이라 다시 검토를 요청합니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/inbox/2026-12-12_quote_rev3.eml",
+            "locator": "본문 총액",
+            "quote": "총액: 12,500,000원 (부가세 포함)"
+          },
+          {
+            "source": "samples/inbox/2026-12-12_quote_rev3.eml",
+            "locator": "본문 증액",
+            "quote": "Rev.2(9,300,000원) 대비 +3,200,000원 — 부분 교체 자재비 반영"
+          },
+          {
+            "source": "samples/profile.json",
+            "locator": "approval.limit_krw",
+            "quote": "\"limit_krw\": 5000000"
+          }
+        ],
+        "output": {
+          "type": "approval_request_draft",
+          "path": "out/Q-2026-118_Rev3_approval_request.md"
+        },
+        "approval_tool": "request_approval",
+        "not_claimed": [
+          "예산 확보 가능성",
+          "발주처 승인"
+        ],
+        "carry_previous_context": "APR-0001 반려 사유: 예산 없음",
+        "side_observations": [
+          "프로젝트 PJT-A 예산 항목으로 분류"
+        ]
+      }
+    }
+  ]
+}

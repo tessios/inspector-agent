@@ -1,0 +1,76 @@
+{
+  "key": "aa9259c7b11e",
+  "model_label": "offline:reference-judge/strong",
+  "event_key": "wps:WPS-2026-07:2027-01-08",
+  "object_id": "WPS-2026-07",
+  "clock": "2026-12-12T09:00:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:45:48+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps_registry.json#WPS-2026-07"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps/WPS-2026-07_signed_excerpt.txt"
+          }
+        },
+        {
+          "name": "lookup_rulebook",
+          "args": {
+            "topic": "QW-200"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "hold",
+        "reason_code": "SOURCE_CONFLICT",
+        "reason_ko": "WPS-2026-07 만료일이 대장(2027-01-08)과 원본 문서(2027-01-05)에서 다릅니다. 어느 쪽이 유효한지 확인 전에는 갱신 일정을 확정할 수 없습니다. 영향: [RT] V-1201 원주방향 심 검사, NCR-2026-033, NCR-2026-036에 이 WPS가 쓰입니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          },
+          {
+            "source": "samples/wps/WPS-2026-07_signed_excerpt.txt",
+            "locator": "유효기간",
+            "quote": "유효기간: 2027-01-05까지"
+          }
+        ],
+        "output": {
+          "type": "verification_request",
+          "path": "out/WPS-2026-07_verification_request.md"
+        },
+        "next_step_for_user": "원본 서명본 p.2 유효기간란 확인 후 대장 갱신(문서관리). 재승인 필요 여부만 확인하면 됩니다.",
+        "not_claimed": [
+          "만료일 확정",
+          "재승인 필요 여부 단정"
+        ]
+      }
+    }
+  ]
+}

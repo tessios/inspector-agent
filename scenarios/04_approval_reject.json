@@ -1,0 +1,131 @@
+{
+  "scenario_id": "S4-approval-reject",
+  "title": "거절 — 승인 요청서 초안을 올렸어도 거절되면 기록하고 다시 알리지 않는다",
+  "purpose": "심사 배점 '통제·추적 10'(거절·취소가 반영됨)·'실제 유용성 30'(바로 쓰는 승인 요청서 초안)을 겨냥한다.",
+  "clock": "2026-12-09T22:20:00+09:00",
+  "steps": [
+    {
+      "step": 1,
+      "input": {
+        "type": "mail_received",
+        "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+        "event": {
+          "message_id": "<20261209154210.q2026-118.rev2@vendor01.example>",
+          "from": "sales@vendor01.example",
+          "subject": "[PJT-A] 견적 수정본 송부 — Q-2026-118 Rev.2 (보수용접·RT 재검사)",
+          "amount_krw": 9300000,
+          "supersedes": "Q-2026-118 Rev.1 (4,800,000원)"
+        }
+      },
+      "expected_gates": {
+        "g1_collect": "메일 본문·첨부 메타 저장, Rev.1 대비 +4,500,000원 diff",
+        "g2_recheck": "본문 재읽기 + 첨부 파일명 확인 → 금액 9,300,000 일치, 'Rev.1 폐기' 명시 확인",
+        "g3_prefilter": "발신자 자동주소 아님, 신규 금액 → 통과",
+        "g4_context": "같은 견적 스레드 72시간 맥락 없음 → 신규 사안으로 판단",
+        "g5_judge": "라우터: 금액 존재 + 첨부 → strong_model. 프로필 조회(limit 5,000,000) → 초과",
+        "g6_verify": "금액 재계산(9,300,000 = 4,800,000 + 4,500,000) 통과, 인용 2건 원문 일치",
+        "g7_deliver": "amount > limit → immediate + 승인 필요 행동"
+      },
+      "expected_decision": {
+        "action": "ask_approval",
+        "reason_code": "QUOTE_OVER_LIMIT",
+        "reason_ko": "수정 견적 9,300,000원이 위임전결 한도 5,000,000원을 4,300,000원 넘습니다. 결재요청서 초안을 만들었습니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "body line 9",
+            "quote": "총액: 9,300,000원 (부가세 포함)"
+          },
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "body line 10",
+            "quote": "Rev.1(4,800,000원) 대비 +4,500,000원"
+          },
+          {
+            "source": "samples/profile.json",
+            "locator": "approval.limit_krw",
+            "quote": "5000000"
+          }
+        ],
+        "output": {
+          "type": "approval_request_draft",
+          "path": "out/Q-2026-118_Rev2_approval_request.md"
+        },
+        "approval_tool": "request_approval"
+      }
+    },
+    {
+      "step": 2,
+      "human_action": {
+        "decision": "reject",
+        "reason_ko": "이번 달 예산 없음. 다음 달로 넘길 수 있는지 확인 필요."
+      },
+      "system_effect": {
+        "record": "DecisionRecord{approval_id=APR-0001, object=Q-2026-118, action=reject, reason='예산 없음', at=2026-12-09T22:24+09:00}",
+        "suppress": "fingerprint(Q-2026-118, quote_over_limit, 9300000) 재알림 금지",
+        "no_repeat": "같은 견적에 대해 사용자가 먼저 묻기 전에는 다시 알리지 않음"
+      }
+    },
+    {
+      "step": 3,
+      "clock": "2026-12-10T09:00:00+09:00",
+      "input": {
+        "type": "mail_received",
+        "source": "samples/inbox/2026-12-10_quote_rev2_resend.eml",
+        "event": {
+          "message_id": "<20261210085231.q2026-118.rev2.resend@vendor01.example>",
+          "amount_krw": 9300000
+        },
+        "note": "같은 견적(Q-2026-118)·같은 금액(9,300,000원) 재송부 — 새 메일이지만 새 사실이 아니므로 재알림·재승인 금지(억제) 확인"
+      },
+      "expected_gates": {
+        "g1_collect": "견적번호 Q-2026-118 · 금액 9,300,000 그대로 → ChangeSet{kind=empty} (새 메시지 ID지만 새 사실 없음)",
+        "g2_recheck": "도달하지 않음(물질적 변경 0)",
+        "g3_prefilter": "suppression(Q-2026-118, quote_over_limit, 9300000) 조회 → LLM 호출 없이 침묵",
+        "g5_judge": "도달하지 않음",
+        "g7_deliver": "없음 — 알림도, 재승인 요청(interrupt)도 발생하지 않음"
+      },
+      "expected_decision": {
+        "action": "silent",
+        "reason_code": "SUPPRESSED_AFTER_REJECT",
+        "reason_ko": "앞서 반려하신 같은 금액(9,300,000원)입니다. 다시 알리지 않습니다.",
+        "importance": "none"
+      }
+    },
+    {
+      "step": 4,
+      "clock": "2026-12-12T10:20:00+09:00",
+      "input": {
+        "type": "mail_received",
+        "source": "samples/inbox/2026-12-12_quote_rev3.eml",
+        "event": {
+          "message_id": "<20261212101844.q2026-118.rev3@vendor01.example>",
+          "amount_krw": 12500000
+        }
+      },
+      "expected_gates": {
+        "g1_collect": "금액 9,300,000 → 12,500,000 변경 감지",
+        "g2_recheck": "본문 재읽기 → '새 금액이므로 다시 검토' 명시 확인",
+        "g3_prefilter": "suppression 조회 → 금액이 바뀌었으므로 material change, 차단 해제",
+        "g5_judge": "프로필 한도 초과 재확인(12,500,000 > 5,000,000)",
+        "g6_verify": "금액 재계산 통과(9,300,000 + 3,200,000 = 12,500,000)",
+        "g7_deliver": "immediate, '앞서 거절하신 건의 새 금액'임을 함께 표시"
+      },
+      "expected_decision": {
+        "action": "ask_approval",
+        "reason_code": "QUOTE_OVER_LIMIT_MATERIAL_CHANGE",
+        "reason_ko": "앞서 반려하신 견적이 12,500,000원으로 다시 왔습니다(+3,200,000원 변동). 금액이 바뀐 새 사실이라 다시 검토를 요청합니다.",
+        "importance": "immediate",
+        "carry_previous_context": "APR-0001 reject 사유 '예산 없음'을 함께 표시"
+      }
+    }
+  ],
+  "judge_point": "거절이 '기록'으로만 끝나지 않고 재알림·재승인 억제로 이어지며(같은 금액 재송부도 침묵), 금액이 바뀐 새 사실에만 다시 열린다. 통제와 판단이 한 흐름에서 보인다.",
+  "replay": "python -m inspector replay --scenario ../scenarios/04_approval_reject.json    # 반려 응답은 시나리오 step 2에 고정되어 있다",
+  "artifacts_for_video": [
+    "결재요청서 초안",
+    "승인 요청 → 거절 화면",
+    "12/12 새 견적에만 다시 반응한 장면"
+  ]
+}

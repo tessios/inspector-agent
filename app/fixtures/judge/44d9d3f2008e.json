@@ -1,0 +1,61 @@
+{
+  "key": "44d9d3f2008e",
+  "model_label": "offline:reference-judge/strong",
+  "event_key": "mail:Q-2026-144:3200000",
+  "object_id": "Q-2026-144",
+  "clock": "2026-12-17T16:50:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:27:06+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "fixtures/holdout/2026-12-17_quote_q2026-144.eml"
+          }
+        },
+        {
+          "name": "get_user_profile",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "silent",
+        "reason_code": "NO_APPROVAL_NEEDED",
+        "reason_ko": "견적 3,200,000원은 한도 5,000,000원 이내입니다. 결재 사안이 아니어서 기록만 남깁니다.",
+        "importance": "none",
+        "evidence": [
+          {
+            "source": "fixtures/holdout/2026-12-17_quote_q2026-144.eml",
+            "locator": "본문 총액",
+            "quote": "총액: 3,200,000원 (부가세 포함)"
+          },
+          {
+            "source": "samples/profile.json",
+            "locator": "approval.limit_krw",
+            "quote": "\"limit_krw\": 5000000"
+          }
+        ],
+        "output": null,
+        "not_claimed": []
+      }
+    }
+  ]
+}

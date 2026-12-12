@@ -1,0 +1,66 @@
+{
+  "key": "85b3f31ae0a3",
+  "model_label": "offline:reference-judge/strong",
+  "event_key": "mail:Q-2026-118:9300000",
+  "object_id": "Q-2026-118",
+  "clock": "2026-12-09T22:40:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 15000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T12:26:57+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inbox/2026-12-09_quote_rev2.eml"
+          }
+        },
+        {
+          "name": "get_user_profile",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "silent",
+        "reason_code": "NO_APPROVAL_NEEDED",
+        "reason_ko": "견적 9,300,000원은 한도 15,000,000원 이내입니다. 결재 사안이 아니어서 기록만 남깁니다.",
+        "importance": "none",
+        "evidence": [
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "본문 총액",
+            "quote": "총액: 9,300,000원 (부가세 포함)"
+          },
+          {
+            "source": "samples/inbox/2026-12-09_quote_rev2.eml",
+            "locator": "본문 증액",
+            "quote": "Rev.1(4,800,000원) 대비 +4,500,000원"
+          },
+          {
+            "source": "samples/profile.json",
+            "locator": "approval.limit_krw",
+            "quote": "\"limit_krw\": 15000000"
+          }
+        ],
+        "output": null,
+        "not_claimed": []
+      }
+    }
+  ]
+}

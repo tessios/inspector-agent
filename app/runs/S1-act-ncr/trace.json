@@ -1,0 +1,265 @@
+{
+  "scenario_id": "S1-act-ncr",
+  "title": "행동 — 신규 A등급 NCR이 기한 D-2로 들어오면 조치계획 초안을 만든다",
+  "purpose": "심사 배점 '실제 유용성 30'·'작업 완수 20'을 겨냥한 장면이다. 자료 조회에서 조치계획 초안 작성까지 Deep Agents가 한 흐름으로 처리한다.",
+  "clock": "2026-12-09T20:40:00+09:00",
+  "mode": "offline-fixture",
+  "events": [
+    {
+      "event_id": "S1-act-ncr",
+      "clock": "2026-12-09T20:40:00+09:00",
+      "input": {
+        "type": "csv_row_added",
+        "source": "samples/ncr_log.csv",
+        "object_id": "NCR-2026-037"
+      },
+      "change": {
+        "event_key": "added:NCR-2026-037",
+        "kind": "added",
+        "origin": "added",
+        "object_id": "NCR-2026-037",
+        "material": true,
+        "fields": {},
+        "facts": {
+          "ncr_id": "NCR-2026-037",
+          "severity": "A",
+          "due_date": "2026-12-11",
+          "days_until_due": 2,
+          "equipment_tag": "V-1201",
+          "project_code": "PJT-A"
+        }
+      },
+      "recheck": {
+        "result": "ok",
+        "reason_code": null,
+        "detail": "status=OPEN due_date=2026-12-11 그대로",
+        "conflict": false,
+        "reads": [
+          "samples/ncr_log.csv#NCR-2026-037 (row 7)"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_ADDED",
+          "detail": "kind=added fields=[] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 46
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "ok",
+          "reason_code": null,
+          "detail": "status=OPEN due_date=2026-12-11 그대로",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 2
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "차단 규칙 없음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 10
+        },
+        {
+          "gate": "g4_context",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "열린 NCR 2건, 일정 1건, 알림 0건",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 15
+        },
+        {
+          "gate": "g5_judge",
+          "result": "pass",
+          "reason_code": "NEW_NCR_DUE_SOON",
+          "detail": "action=act model=cheap tools=3",
+          "llm_calls": 1,
+          "model": "offline:reference-judge/cheap",
+          "elapsed_ms": 217
+        },
+        {
+          "gate": "g6_verify",
+          "result": "pass",
+          "reason_code": null,
+          "detail": "checked=4 failures=[]",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 6
+        },
+        {
+          "gate": "g7_deliver",
+          "result": "immediate",
+          "reason_code": "NEW_NCR_DUE_SOON",
+          "detail": "즉시 전달",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 108
+        }
+      ],
+      "llm": {
+        "judge_runs": 1,
+        "model_key": "cheap",
+        "intended_model": "google_genai:gemini-3.1-flash-lite",
+        "executed": "offline:reference-judge/cheap",
+        "fixture": {
+          "key": "aab6e73b07c4",
+          "source": "fixture",
+          "frozen_at": "2026-12-12T10:29:37+09:00"
+        },
+        "router_signals": {
+          "has_attachment": false,
+          "has_link": false,
+          "asks_for_review": false,
+          "money_amount_present": false,
+          "document_review": false,
+          "ambiguous_decision": false,
+          "matched": []
+        },
+        "model_turns": 2,
+        "tool_calls": [
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/ncr_log.csv#NCR-2026-037"
+            }
+          },
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample"
+            }
+          },
+          {
+            "name": "read_source",
+            "args": {
+              "source_ref": "samples/wps_registry.json#WPS-2026-07"
+            }
+          }
+        ],
+        "prompt_chars": 6769,
+        "parse_error": null
+      },
+      "decision": {
+        "action": "act",
+        "reason_code": "NEW_NCR_DUE_SOON",
+        "reason_ko": "A등급 NCR-2026-037이 신규 등록되었고 기한이 D-2입니다. 이 건의 재검사 계획을 만들어 두었습니다.",
+        "importance": "immediate",
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "due_date",
+            "quote": "2026-12-11"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "spec_ref",
+            "quote": "ASME VIII Div.1 UW-51"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample",
+            "locator": "DESCRIPTION",
+            "quote": "WPS=WPS-2026-07"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          }
+        ],
+        "output": {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-037_action_plan.md"
+        },
+        "not_claimed": [],
+        "side_observations": [
+          "12/11 09:00 [RT] V-1201 원주방향 심 검사 일정이 이미 V-1201로 잡혀 있어 재검사 슬롯을 그 일정에 붙일 수 있음(보수용접 완료 전제)",
+          "같은 설비 NCR-2026-033이 보수용접 절차서 재승인 진행 중 상태로 열려 있어 재검사 전에 WPS 재승인이 필요",
+          "같은 설비 NCR-2026-036이 용접사 자격 확인서 재발급 요청 상태로 열려 있어 재검사 전에 WPS 재승인이 필요"
+        ],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": {
+        "ok": true,
+        "checked": 4,
+        "failures": [],
+        "warnings": [],
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "due_date",
+            "quote": "2026-12-11"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-037",
+            "locator": "spec_ref",
+            "quote": "ASME VIII Div.1 UW-51"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample",
+            "locator": "DESCRIPTION",
+            "quote": "WPS=WPS-2026-07"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          }
+        ]
+      },
+      "delivery": {
+        "when": "immediate",
+        "channel": "in_app_report",
+        "due_at": null,
+        "quiet_hours": false,
+        "override": null,
+        "note": "즉시 전달"
+      },
+      "alert": {
+        "alert_id": "alert-0008",
+        "fingerprint": "NCR-2026-037|due_soon|2026-12-11",
+        "fact_type": "due_soon",
+        "fact_value": "2026-12-11",
+        "channel": "in_app_report",
+        "when": "immediate"
+      },
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [
+        {
+          "type": "ncr_action_plan",
+          "path": "out/NCR-2026-037_action_plan.md",
+          "chars": 1128
+        }
+      ],
+      "history": [
+        "gate=collect result=pass reason=KIND_ADDED llm_calls=0",
+        "gate=recheck result=ok llm_calls=0",
+        "gate=prefilter result=pass llm_calls=0",
+        "gate=context result=pass llm_calls=0",
+        "gate=judge result=pass reason=NEW_NCR_DUE_SOON model=offline:reference-judge/cheap llm_calls=1",
+        "gate=verify result=pass llm_calls=0",
+        "gate=deliver result=immediate reason=NEW_NCR_DUE_SOON llm_calls=0"
+      ],
+      "quiet": false,
+      "llm_calls": 1,
+      "speaks": true
+    }
+  ],
+  "summary": {
+    "events": 1,
+    "actions": {
+      "act": 1
+    },
+    "llm_calls": 1,
+    "artifacts": 1,
+    "gates_total": 7
+  }
+}

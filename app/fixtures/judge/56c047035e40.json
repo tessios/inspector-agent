@@ -1,0 +1,87 @@
+{
+  "key": "56c047035e40",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "due_date:NCR-2026-038",
+  "object_id": "NCR-2026-038",
+  "clock": "2026-12-10T09:40:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:45:44+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/ncr_log.csv#NCR-2026-038"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inspection_schedule.ics#pjt-a-pmi-1205-20261215@inspector.sample"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps_registry.json#WPS-2026-11"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "digest",
+        "reason_code": "NCR_DUE_EXTENDED",
+        "reason_ko": "NCR-2026-038 기한이 2026-12-22 → 2026-12-29로 늘었습니다. 묶음 보고에 넣습니다.",
+        "importance": "digest",
+        "evidence": [
+          {
+            "source": "revisions/NCR-2026-038#latest",
+            "locator": "due_date(수집본)",
+            "quote": "2026-12-29"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-038",
+            "locator": "due_date",
+            "quote": "2026-12-22"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-038",
+            "locator": "spec_ref",
+            "quote": "ASME B31.3 335"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-pmi-1205-20261215@inspector.sample",
+            "locator": "DESCRIPTION",
+            "quote": "WPS=WPS-2026-11"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-11",
+            "locator": "expires",
+            "quote": "2027-03-17"
+          }
+        ],
+        "output": null,
+        "side_observations": [
+          "12/15 13:30 [PMI] P-1205 배관 스풀 합금확인 일정이 이미 P-1205로 잡혀 있어 재검사 슬롯을 그 일정에 붙일 수 있음(보수용접 완료 전제)"
+        ],
+        "not_claimed": []
+      }
+    }
+  ]
+}

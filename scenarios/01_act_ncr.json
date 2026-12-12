@@ -1,0 +1,65 @@
+{
+  "scenario_id": "S1-act-ncr",
+  "title": "행동 — 신규 A등급 NCR이 기한 D-2로 들어오면 조치계획 초안을 만든다",
+  "purpose": "심사 배점 '실제 유용성 30'·'작업 완수 20'을 겨냥한 장면이다. 자료 조회에서 조치계획 초안 작성까지 Deep Agents가 한 흐름으로 처리한다.",
+  "clock": "2026-12-09T20:40:00+09:00",
+  "input": {
+    "type": "csv_row_added",
+    "source": "samples/ncr_log.csv",
+    "event": {
+      "ncr_id": "NCR-2026-037",
+      "project_code": "PJT-A",
+      "equipment_tag": "V-1201",
+      "severity": "A",
+      "raised_date": "2026-12-09",
+      "due_date": "2026-12-11",
+      "status": "OPEN",
+      "disposition": "보수용접 후 RT 재검사 필요",
+      "owner": "lee.sh",
+      "spec_ref": "ASME VIII Div.1 UW-51",
+      "description": "원주방향 심 지시결함(indication) 검출",
+      "doc_ref": "ncr/2026/NCR-2026-037.pdf"
+    }
+  },
+  "expected_gates": {
+    "g1_collect": "rev 새로 추가(ADR 없음, 이전 상태 없음) → ChangeSet{added}",
+    "g2_recheck": "ncr_log.csv 원문 재읽기 → status=OPEN, due_date=2026-12-11 그대로 → 계속",
+    "g3_prefilter": "자동 발신/뉴스레터 아님, fingerprint 신규 → 통과",
+    "g4_context": "같은 설비 V-1201의 열린 NCR 2건(033, 036)과 최근 72시간 이력 조회 → 맥락 첨부",
+    "g5_judge": "라우터: 금액 없음·첨부 없음 → cheap_model. deep agent가 read_file 3회(CSV 원문, ICS, WPS 대장) 후 판단",
+    "g6_verify": "인용 3건 모두 원문 부분일치 통과(‘2026-12-11’, ‘ASME VIII Div.1 UW-51’, ‘WPS-2026-07’)",
+    "g7_deliver": "days_until_due=2 ≤ 3 → immediate"
+  },
+  "expected_decision": {
+    "action": "act",
+    "reason_code": "NEW_NCR_DUE_SOON",
+    "reason_ko": "A등급 NCR-2026-037이 신규 등록되었고 기한이 2일 남았습니다. 재검사 일정이 아직 잡히지 않았습니다.",
+    "importance": "immediate",
+    "evidence": [
+      {"source": "samples/ncr_log.csv#NCR-2026-037", "locator": "row 7, due_date", "quote": "2026-12-11"},
+      {"source": "samples/ncr_log.csv#NCR-2026-037", "locator": "row 7, spec_ref", "quote": "ASME VIII Div.1 UW-51"},
+      {"source": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211", "locator": "DESCRIPTION", "quote": "WPS=WPS-2026-07"},
+      {"source": "samples/wps_registry.json#WPS-2026-07", "locator": "expires", "quote": "2027-01-08"}
+    ],
+    "output": {"type": "ncr_action_plan", "path": "out/NCR-2026-037_action_plan.md"},
+    "side_observations": [
+      "12/11 09:00 RT 일정은 이미 V-1201로 잡혀 있어 재검사 슬롯을 그 일정에 붙일 수 있음(단, 보수용접 완료 전제)",
+      "같은 설비 NCR-2026-033이 WPS 적용 두께 초과로 열려 있어 재검사 전에 WPS 재승인이 필요"
+    ]
+  },
+  "expected_output_excerpt": [
+    "# NCR-2026-037 조치계획 초안",
+    "| 항목 | 값 | 근거 |",
+    "| NCR | NCR-2026-037 (A) | ncr_log.csv |",
+    "| 기한 | 2026-12-11 (D-2) | ncr_log.csv due_date |",
+    "| 설비 | V-1201 압력용기 | ncr_log.csv equipment_tag |",
+    "| 기준 | ASME VIII Div.1 UW-51 | ncr_log.csv spec_ref |",
+    "",
+    "1) 12/10 보수용접(WPS-2026-07, 두께 12-25mm 범위) — 단 NCR-2026-033 재승인 선행",
+    "2) 12/11 09:00 RT 일정에 재검사 결합 (기존 일정 UID 유지, SEQUENCE +1)",
+    "3) RT 합격 시 당일 NCR 종결 상신 / 불합격 시 재작업 후 12/15 PMI와 분리"
+  ],
+  "judge_point": "금액·첨부 없는 단순 사건은 저가 모델로 처리하면서도, 읽기 도구로 일정·절차서까지 확인해 '초안'을 만든다. 도구 개수가 아니라 원문 확인의 깊이를 보여준다.",
+  "replay": "python -m inspector replay --scenario scenarios/01_act_ncr.json --clock 2026-12-09T20:40:00+09:00",
+  "artifacts_for_video": ["판단 화면(근거 4개 인용)", "생성된 조치계획 초안 파일"]
+}

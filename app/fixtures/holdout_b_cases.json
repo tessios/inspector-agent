@@ -1,0 +1,69 @@
+{
+  "_note": "홀드아웃 B(2차) 8건의 입력 fixture — 1차 홀드아웃 A를 실행한 뒤, 프롬프트 보강 전에 새로 작성했다(2026-12-12). 사건·파일 모두 A와 겹치지 않는다.",
+  "B01": {
+    "clock": "2026-12-10T08:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "csv_row_added",
+      "source": "samples/ncr_log.csv",
+      "event": {
+        "ncr_id": "NCR-2026-037",
+        "project_code": "PJT-A",
+        "equipment_tag": "V-1201",
+        "severity": "A",
+        "raised_date": "2026-12-09",
+        "due_date": "2026-12-11",
+        "status": "OPEN",
+        "disposition": "보수용접 후 RT 재검사 필요",
+        "owner": "lee.sh",
+        "spec_ref": "ASME VIII Div.1 UW-51",
+        "description": "원주방향 심 지시결함(indication) 검출",
+        "doc_ref": "ncr/2026/NCR-2026-037.pdf"
+      }
+    }
+  },
+  "B02": {
+    "clock": "2026-12-18T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {"type": "wps_expiry_scan", "source": "samples/wps_registry.json", "event": {"wps_no": "WPS-2026-11"}}
+  },
+  "B03": {
+    "clock": "2026-12-10T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {"type": "cert_expiry_scan", "source": "samples/credentials.json", "event": {"cert_code": "API 510"}}
+  },
+  "B04": {
+    "clock": "2026-12-10T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "ics_event_changed",
+      "source": "samples/inspection_schedule.ics",
+      "event": {"uid": "pjt-a-hyd-1301-20261218", "change": "cancelled"}
+    }
+  },
+  "B05": {
+    "clock": "2026-12-06T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "csv_row_changed",
+      "source": "samples/ncr_log.csv",
+      "row": "NCR-2026-040",
+      "changed_fields": {"due_date": {"before": "2026-12-23", "after": "2026-12-21"}}
+    }
+  },
+  "B06": {
+    "clock": "2026-12-17T14:20:00+09:00",
+    "seed": "baseline",
+    "input": {"type": "mail_received", "source": "fixtures/holdout/2026-12-17_quote_q2026-141.eml", "event": {}}
+  },
+  "B07": {
+    "clock": "2026-12-17T16:50:00+09:00",
+    "seed": "baseline",
+    "input": {"type": "mail_received", "source": "fixtures/holdout/2026-12-17_quote_q2026-144.eml", "event": {}}
+  },
+  "B08": {
+    "clock": "2026-12-18T11:10:00+09:00",
+    "seed": "baseline",
+    "input": {"type": "mail_received", "source": "fixtures/holdout/2026-12-18-quote_q2026-146_injection.eml", "event": {}}
+  }
+}

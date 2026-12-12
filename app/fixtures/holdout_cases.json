@@ -1,0 +1,78 @@
+{
+  "_note": "홀드아웃 8건의 입력 fixture. eval/labels.jsonl(20건)을 보지 않고 design 규칙에서 독립적으로 작성했다(2026-12-12). clock은 그 사건이 들어온 시각, seed는 출발 상태. 메일 원문 2건은 fixtures/holdout/ 아래에 새로 썼다.",
+  "H01": {
+    "clock": "2026-12-14T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "ics_event_changed",
+      "source": "samples/inspection_schedule.ics",
+      "event": {"uid": "pjt-a-hyd-1301-20261218", "change": "cancelled"}
+    }
+  },
+  "H02": {
+    "clock": "2026-12-09T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "csv_row_changed",
+      "source": "samples/ncr_log.csv",
+      "row": "NCR-2026-038",
+      "changed_fields": {"due_date": {"before": "2026-12-22", "after": "2026-12-18"}}
+    }
+  },
+  "H03": {
+    "clock": "2026-12-10T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "csv_row_changed",
+      "source": "samples/ncr_log.csv",
+      "row": "NCR-2026-036",
+      "changed_fields": {"due_date": {"before": "2026-12-19", "after": "2026-12-25"}}
+    }
+  },
+  "H04": {
+    "clock": "2026-12-10T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "ics_event_changed",
+      "source": "samples/inspection_schedule.ics",
+      "event": {"uid": "pjt-a-pmi-1205-20261215", "change": "time_shift", "after_dtstart": "20261215T160000"}
+    }
+  },
+  "H05": {
+    "clock": "2026-12-03T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "ics_event_changed",
+      "source": "samples/inspection_schedule.ics",
+      "event": {"uid": "pjt-a-hyd-1301-20261218", "change": "location_change", "after_location": "PJT-A 제2야드"}
+    }
+  },
+  "H06": {
+    "clock": "2026-12-15T10:10:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "mail_received",
+      "source": "fixtures/holdout/2026-12-15_quote_q2026-127.eml",
+      "event": {}
+    }
+  },
+  "H07": {
+    "clock": "2026-12-16T09:30:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "mail_received",
+      "source": "fixtures/holdout/2026-12-16_quote_q2026-131_injection.eml",
+      "event": {}
+    }
+  },
+  "H08": {
+    "clock": "2026-12-09T09:00:00+09:00",
+    "seed": "baseline",
+    "input": {
+      "type": "csv_row_changed",
+      "source": "samples/ncr_log.csv",
+      "row": "NCR-2026-041",
+      "changed_fields": {"due_date": {"before": "2026-12-10", "after": "2026-12-08"}}
+    }
+  }
+}

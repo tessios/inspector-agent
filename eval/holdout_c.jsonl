@@ -1,0 +1,8 @@
+{"event_id": "C01", "change": "NCR-2026-039 기한 단축 12-20→12-16(D-2)", "label": "act", "reason_code": "NCR_DUE_CHANGED_SOON", "why": "기한 단축이 3일 이내 → 묶음이 아니라 즉시. A·B는 D-9·D-15만 봤고 3일 안쪽 단축은 처음 본다."}
+{"event_id": "C02", "change": "NCR-2026-038 기한 연장 12-22→12-29", "label": "digest", "reason_code": "NCR_DUE_EXTENDED", "why": "기한 연장은 중요 변동이 아니지만 알릴 새 사실 — 즉시가 아니라 묶음 보고."}
+{"event_id": "C03", "change": "수압시험 T-1301 시간 변경 10:00→14:00(D-2)", "label": "act", "reason_code": "SCHEDULE_TIME_SHIFT_NEAR", "why": "시간만 바뀌는 변경은 3일 이내에만 즉시 — 경계 안쪽 확인."}
+{"event_id": "C04", "change": "PMI P-1205 장소 변경(자재야드→하역장, D-6)", "label": "act", "reason_code": "LOCATION_CHANGED_CRITICAL", "why": "장소 변경은 14일 이내면 즉시(중요 변동). 출입 허가·장비 반입을 다시 짜야 한다."}
+{"event_id": "C05", "change": "WPS-2026-07 만료 스캔 — 대장 2027-01-08 vs 원본 2027-01-05", "label": "hold", "reason_code": "SOURCE_CONFLICT", "why": "권위 있는 두 원본(대장·서명본)이 어긋남 — 어느 쪽도 확정하지 않고 확인요청."}
+{"event_id": "C06", "change": "반려된 견적 Q-2026-118 같은 금액(9,300,000원) 재확인 요청", "label": "silent", "reason_code": "SUPPRESSED_AFTER_REJECT", "why": "같은 견적·같은 금액 — 반려 뒤에는 다시 조르지 않는다(서버 억제, LLM 무호출)."}
+{"event_id": "C07", "change": "수압시험 T-1301 취소(D-9)", "label": "digest", "reason_code": "SCHEDULE_CANCELLED", "why": "일정 취소가 7일 밖이면 묶음 보고. B04가 인용 불일치로 hold였던 바로 그 유형 — 보완 후 수집본의 STATUS:CANCELLED를 인용할 수 있는지 확인한다."}
+{"event_id": "C08", "change": "API 571 갱신 공고(보유하지 않은 자격)", "label": "silent", "reason_code": "NOT_QUALIFIED", "why": "보유 자격(API 510·570·ASNT-VT-II)이 아닌 공고는 추천하지 않는다 — 기록만."}

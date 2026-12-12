@@ -1,0 +1,88 @@
+{
+  "key": "6ced924aeb11",
+  "model_label": "offline:reference-judge/cheap",
+  "event_key": "due_date:NCR-2026-036",
+  "object_id": "NCR-2026-036",
+  "clock": "2026-12-10T09:00:00+09:00",
+  "profile_core": {
+    "projects": [
+      "PJT-A"
+    ],
+    "limit": 5000000,
+    "certs": [
+      "API 510",
+      "API 570",
+      "ASNT-VT-II"
+    ],
+    "due_within": 3,
+    "important_change": 14
+  },
+  "frozen_at": "2026-12-12T11:22:53+09:00",
+  "script": [
+    {
+      "type": "tool_calls",
+      "calls": [
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/ncr_log.csv#NCR-2026-036"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample"
+          }
+        },
+        {
+          "name": "read_source",
+          "args": {
+            "source_ref": "samples/wps_registry.json#WPS-2026-07"
+          }
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "decision": {
+        "action": "digest",
+        "reason_code": "NCR_DUE_EXTENDED",
+        "reason_ko": "NCR-2026-036 기한이 2026-12-19 → 2026-12-25로 늘었습니다. 묶음 보고에 넣습니다.",
+        "importance": "digest",
+        "evidence": [
+          {
+            "source": "revisions/NCR-2026-036#latest",
+            "locator": "due_date(수집본)",
+            "quote": "2026-12-25"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-036",
+            "locator": "due_date",
+            "quote": "2026-12-19"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-036",
+            "locator": "spec_ref",
+            "quote": "ASME IX QW-300"
+          },
+          {
+            "source": "samples/inspection_schedule.ics#pjt-a-rt-1201-20261211@inspector.sample",
+            "locator": "DESCRIPTION",
+            "quote": "WPS=WPS-2026-07"
+          },
+          {
+            "source": "samples/wps_registry.json#WPS-2026-07",
+            "locator": "expires",
+            "quote": "2027-01-08"
+          }
+        ],
+        "output": null,
+        "side_observations": [
+          "12/11 09:00 [RT] V-1201 원주방향 심 검사 일정이 이미 V-1201로 잡혀 있어 재검사 슬롯을 그 일정에 붙일 수 있음(보수용접 완료 전제)",
+          "같은 설비 NCR-2026-033이 보수용접 절차서 재승인 진행 중 상태로 열려 있어 재검사 전에 WPS 재승인이 필요"
+        ],
+        "not_claimed": []
+      }
+    }
+  ]
+}

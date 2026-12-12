@@ -1,0 +1,192 @@
+{
+  "scenario_id": "S2-silent",
+  "title": "침묵 — 이미 종결된 NCR의 재수집, 그리고 같은 사실의 중복 알림",
+  "purpose": "심사 '판단 정확성 25'의 핵심. 두 가지 침묵을 한 장면에서 보여준다(해결 건 / 중복).",
+  "clock": "2026-12-09T21:10:00+09:00",
+  "mode": "live",
+  "events": [
+    {
+      "event_id": "S2a-resolved",
+      "clock": "2026-12-09T21:10:00+09:00",
+      "input": {
+        "type": "csv_row_changed",
+        "source": "samples/ncr_log.csv",
+        "object_id": "NCR-2026-031"
+      },
+      "change": {
+        "event_key": "due_date:NCR-2026-031",
+        "kind": "modified",
+        "origin": "changed",
+        "object_id": "NCR-2026-031",
+        "material": true,
+        "fields": {
+          "due_date": {
+            "before": "2026-12-02",
+            "after": "2026-12-15"
+          }
+        },
+        "facts": {
+          "ncr_id": "NCR-2026-031",
+          "severity": "B",
+          "due_date": "2026-12-15",
+          "days_until_due": 6,
+          "equipment_tag": "P-1205",
+          "project_code": "PJT-A"
+        }
+      },
+      "recheck": {
+        "result": "silent",
+        "reason_code": "ALREADY_RESOLVED",
+        "detail": "status=CLOSED closed_date=2026-12-08 (수집본과 원문 불일치)",
+        "conflict": false,
+        "reads": [
+          "samples/ncr_log.csv#NCR-2026-031 (row 3)"
+        ]
+      },
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "pass",
+          "reason_code": "KIND_MODIFIED",
+          "detail": "kind=modified fields=['due_date'] material=True",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 49
+        },
+        {
+          "gate": "g2_recheck",
+          "result": "silent",
+          "reason_code": "ALREADY_RESOLVED",
+          "detail": "status=CLOSED closed_date=2026-12-08 (수집본과 원문 불일치)",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 1
+        }
+      ],
+      "llm": {},
+      "decision": {
+        "action": "silent",
+        "reason_code": "ALREADY_RESOLVED",
+        "reason_ko": "NCR-2026-031은 2026-12-08 종결되었습니다. 기한 변경으로 보이지만 종결 기록이 원문에 있어 알리지 않습니다.",
+        "importance": "none",
+        "evidence": [
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-031",
+            "locator": "status",
+            "quote": "CLOSED"
+          },
+          {
+            "source": "samples/ncr_log.csv#NCR-2026-031",
+            "locator": "closed_date",
+            "quote": "2026-12-08"
+          }
+        ],
+        "output": null,
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": null,
+      "delivery": null,
+      "alert": null,
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [],
+      "history": [
+        "gate=collect result=pass reason=KIND_MODIFIED llm_calls=0",
+        "gate=recheck result=silent reason=ALREADY_RESOLVED llm_calls=0"
+      ],
+      "quiet": true,
+      "llm_calls": 0,
+      "speaks": false
+    },
+    {
+      "event_id": "S2b-duplicate",
+      "clock": "2026-12-09T21:10:00+09:00",
+      "input": {
+        "type": "scheduled_rescan",
+        "source": "samples/ncr_log.csv",
+        "object_id": "NCR-2026-033"
+      },
+      "change": {
+        "event_key": "rescan:NCR-2026-033:nochange",
+        "kind": "empty",
+        "origin": "rescan",
+        "object_id": "NCR-2026-033",
+        "material": false,
+        "fields": {},
+        "facts": {
+          "ncr_id": "NCR-2026-033",
+          "severity": "B",
+          "due_date": "2026-12-16",
+          "days_until_due": 7,
+          "equipment_tag": "V-1201",
+          "project_code": "PJT-A"
+        }
+      },
+      "recheck": null,
+      "gates": [
+        {
+          "gate": "g1_collect",
+          "result": "stop",
+          "reason_code": "KIND_EMPTY",
+          "detail": "kind=empty fields=[] material=False",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 8
+        },
+        {
+          "gate": "g3_prefilter",
+          "result": "silent",
+          "reason_code": "DUPLICATE_FACT",
+          "detail": "fingerprint NCR-2026-033|due_soon|2026-12-16 가 2026-12-09T09:00 알림 이력에 있음",
+          "llm_calls": 0,
+          "model": null,
+          "elapsed_ms": 11
+        }
+      ],
+      "llm": {},
+      "decision": {
+        "action": "silent",
+        "reason_code": "DUPLICATE_FACT",
+        "reason_ko": "같은 사실을 이미 알렸습니다. 새 정보가 없습니다.",
+        "importance": "none",
+        "evidence": [
+          {
+            "source": "store/alerts.sqlite#alert-0007",
+            "locator": "fingerprint",
+            "quote": "NCR-2026-033|due_soon|2026-12-16"
+          }
+        ],
+        "output": null,
+        "not_claimed": [],
+        "side_observations": [],
+        "next_step_for_user": null,
+        "approval_tool": null
+      },
+      "verified": null,
+      "delivery": null,
+      "alert": null,
+      "approval": null,
+      "interrupts": [],
+      "artifacts": [],
+      "history": [
+        "gate=collect result=stop reason=KIND_EMPTY llm_calls=0",
+        "gate=prefilter result=silent reason=DUPLICATE_FACT llm_calls=0"
+      ],
+      "quiet": true,
+      "llm_calls": 0,
+      "speaks": false
+    }
+  ],
+  "summary": {
+    "events": 2,
+    "actions": {
+      "silent": 2
+    },
+    "llm_calls": 0,
+    "artifacts": 0,
+    "gates_total": 4
+  }
+}

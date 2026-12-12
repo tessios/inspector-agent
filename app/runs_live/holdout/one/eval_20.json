@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "n": 1,
+    "action_accuracy": 1.0,
+    "action_accuracy_collapsed": 1.0,
+    "silent_precision": 1.0,
+    "silent_recall": 1.0,
+    "silent_f1": 1.0,
+    "confusion": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "missed_speech": [],
+    "unnecessary_speech": [],
+    "reason_code_accuracy": 1.0,
+    "decided_without_llm": 0,
+    "decided_without_llm_ratio": 0.0
+  },
+  "items": [
+    {
+      "event_id": "C08",
+      "change": "API 571 갱신 공고(보유하지 않은 자격)",
+      "label": "silent",
+      "reason_code": "NOT_QUALIFIED",
+      "why": "보유 자격(API 510·570·ASNT-VT-II)이 아닌 공고는 추천하지 않는다 — 기록만.",
+      "action": "silent",
+      "reason_code_pred": "NOT_QUALIFIED",
+      "reason_ko": "보유하지 않은 API 571 자격의 갱신 공고이므로 알릴 이유가 없습니다.",
+      "llm_calls": 1,
+      "model_key": "strong",
+      "decided_by": "g7_deliver",
+      "gates": [
+        "g1_collect",
+        "g2_recheck",
+        "g3_prefilter",
+        "g4_context",
+        "g5_judge",
+        "g6_verify",
+        "g7_deliver"
+      ],
+      "delivery": "none",
+      "artifact": null
+    }
+  ],
+  "mode": "live"
+}
